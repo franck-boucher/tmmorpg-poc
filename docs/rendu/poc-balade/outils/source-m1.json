@@ -1,0 +1,344 @@
+{
+ "nom": "gardien",
+ "image": "gardien.png",
+ "normales": "gardien_n.png",
+ "celluleL": 68,
+ "celluleH": 68,
+ "hauteurPx": 63,
+ "pxParMetre": 34,
+ "couleurs": 32,
+ "ancrage": {
+  "x": 34,
+  "y": 66,
+  "note": "point posé au sol, en pixels depuis le coin haut-gauche de la cellule"
+ },
+ "directions": {
+  "S": {
+   "ligne": 0,
+   "miroir": false,
+   "attente": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "marche": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "SO": {
+   "ligne": 1,
+   "miroir": false,
+   "attente": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "marche": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "O": {
+   "ligne": 2,
+   "miroir": false,
+   "attente": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "marche": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "NO": {
+   "ligne": 3,
+   "miroir": false,
+   "attente": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "marche": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "N": {
+   "ligne": 4,
+   "miroir": false,
+   "attente": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "marche": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "NE": {
+   "ligne": 5,
+   "miroir": false,
+   "attente": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "marche": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "E": {
+   "ligne": 6,
+   "miroir": false,
+   "attente": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "marche": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "SE": {
+   "ligne": 7,
+   "miroir": false,
+   "attente": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "marche": [
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ },
+ "animations": {
+  "attente": {
+   "dureeMs": 1400,
+   "boucle": true,
+   "methode": "code : respiration sur la pose debout IA"
+  },
+  "marche": {
+   "dureeMs": 760,
+   "boucle": true,
+   "methode": "planche IA (6 poses, ou 4 pour N, NE et SE)",
+   "avancePxParCycle": 44,
+   "note": "image à afficher = colonnes de la direction, parcourues en dureeMs. Pour que les pieds ne glissent pas, le personnage doit avancer de avancePxParCycle pixels de sprite (avancePxParCycle / pxParMetre mètres) par cycle."
+  }
+ },
+ "mesures": {
+  "S": {
+   "hauteurDebout": 63,
+   "hauteursMarche": [
+    60,
+    61,
+    63,
+    62,
+    62,
+    63
+   ],
+   "casqueDebout": 17,
+   "casqueMarche": [
+    17,
+    18,
+    17,
+    17,
+    17,
+    18
+   ],
+   "couleursCommunes": 85.3,
+   "variationSurface": 2.5,
+   "secondes": 0.06
+  },
+  "SO": {
+   "hauteurDebout": 63,
+   "hauteursMarche": [
+    63,
+    63,
+    63,
+    63,
+    63,
+    63
+   ],
+   "casqueDebout": 22,
+   "casqueMarche": [
+    21,
+    22,
+    22,
+    22,
+    22,
+    22
+   ],
+   "couleursCommunes": 82.6,
+   "variationSurface": 1.0,
+   "secondes": 0.06
+  },
+  "O": {
+   "hauteurDebout": 63,
+   "hauteursMarche": [
+    63,
+    63,
+    63,
+    63,
+    63,
+    63
+   ],
+   "casqueDebout": 19,
+   "casqueMarche": [
+    19,
+    19,
+    19,
+    18,
+    19,
+    19
+   ],
+   "couleursCommunes": 70.0,
+   "variationSurface": 4.0,
+   "secondes": 0.07
+  },
+  "NO": {
+   "hauteurDebout": 63,
+   "hauteursMarche": [
+    63,
+    63,
+    61,
+    63,
+    63,
+    62
+   ],
+   "casqueDebout": 16,
+   "casqueMarche": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    17
+   ],
+   "couleursCommunes": 80.2,
+   "variationSurface": 1.5,
+   "secondes": 0.06
+  },
+  "N": {
+   "hauteurDebout": 63,
+   "hauteursMarche": [
+    63,
+    63,
+    64,
+    63
+   ],
+   "casqueDebout": 17,
+   "casqueMarche": [
+    18,
+    17,
+    19,
+    17
+   ],
+   "couleursCommunes": 84.3,
+   "variationSurface": 1.4,
+   "secondes": 0.05
+  },
+  "NE": {
+   "hauteurDebout": 63,
+   "hauteursMarche": [
+    63,
+    63,
+    63,
+    63
+   ],
+   "casqueDebout": 16,
+   "casqueMarche": [
+    17,
+    16,
+    16,
+    16
+   ],
+   "couleursCommunes": 82.0,
+   "variationSurface": 0.9,
+   "secondes": 0.05
+  },
+  "E": {
+   "hauteurDebout": 63,
+   "hauteursMarche": [
+    63,
+    63,
+    63,
+    63,
+    63,
+    64
+   ],
+   "casqueDebout": 19,
+   "casqueMarche": [
+    20,
+    19,
+    20,
+    20,
+    20,
+    20
+   ],
+   "couleursCommunes": 82.4,
+   "variationSurface": 1.6,
+   "secondes": 0.07
+  },
+  "SE": {
+   "hauteurDebout": 63,
+   "hauteursMarche": [
+    63,
+    63,
+    61,
+    63
+   ],
+   "casqueDebout": 22,
+   "casqueMarche": [
+    22,
+    22,
+    23,
+    22
+   ],
+   "couleursCommunes": 79.7,
+   "variationSurface": 3.7,
+   "secondes": 0.08
+  }
+ },
+ "secondesTotal": 2.5
+}

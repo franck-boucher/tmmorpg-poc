@@ -1,0 +1,122 @@
+{
+ "nom": "gardien",
+ "methode": "m1 : planches IA directes",
+ "eclat": 1.3,
+ "atlas": "gardien-m1.png",
+ "normales": "gardien-m1_n.png",
+ "cellule": [
+  68,
+  68
+ ],
+ "colonnes": 10,
+ "lignes": 8,
+ "ancrage": [
+  34,
+  2
+ ],
+ "hauteurPx": 63,
+ "hauteurM": 1.7,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NO",
+  "O",
+  "SO"
+ ],
+ "animations": {
+  "attente": {
+   "ips": 2.857,
+   "images": {
+    "S": {
+     "ligne": 0,
+     "debut": 0,
+     "n": 4
+    },
+    "SE": {
+     "ligne": 7,
+     "debut": 0,
+     "n": 4
+    },
+    "E": {
+     "ligne": 6,
+     "debut": 0,
+     "n": 4
+    },
+    "NE": {
+     "ligne": 5,
+     "debut": 0,
+     "n": 4
+    },
+    "N": {
+     "ligne": 4,
+     "debut": 0,
+     "n": 4
+    },
+    "NO": {
+     "ligne": 3,
+     "debut": 0,
+     "n": 4
+    },
+    "O": {
+     "ligne": 2,
+     "debut": 0,
+     "n": 4
+    },
+    "SO": {
+     "ligne": 1,
+     "debut": 0,
+     "n": 4
+    }
+   }
+  },
+  "marche": {
+   "metresParCycle": 1.187,
+   "pxParCycle": 44,
+   "images": {
+    "S": {
+     "ligne": 0,
+     "debut": 4,
+     "n": 6
+    },
+    "SE": {
+     "ligne": 7,
+     "debut": 4,
+     "n": 4
+    },
+    "E": {
+     "ligne": 6,
+     "debut": 4,
+     "n": 6
+    },
+    "NE": {
+     "ligne": 5,
+     "debut": 4,
+     "n": 4
+    },
+    "N": {
+     "ligne": 4,
+     "debut": 4,
+     "n": 4
+    },
+    "NO": {
+     "ligne": 3,
+     "debut": 4,
+     "n": 6
+    },
+    "O": {
+     "ligne": 2,
+     "debut": 4,
+     "n": 6
+    },
+    "SO": {
+     "ligne": 1,
+     "debut": 4,
+     "n": 6
+    }
+   }
+  }
+ }
+}

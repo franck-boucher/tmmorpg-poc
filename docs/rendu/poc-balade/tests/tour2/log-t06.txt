@@ -1,0 +1,78 @@
+77 contrôles
+référence {"r":125.7,"g":110.4,"b":100.3,"luma":112.9,"ecart":60.3,"sat":30.3}
+bruit entre deux images sans rien toucher : 0.000
+ok	 / Heure (remplace Teinte, Image, Bloom, Brume, Soleil)	jour gris→26.69  nuit aux lanternes→60.97	retour:0.00
+ok	Teinte / force du doré	0→2.75  1→4.92	retour:0.00
+ok	Teinte / température	-1→8.19  1→6.85	retour:0.00
+?? Teinte / teinte des ombres : plage inconnue (valeur 8f9bb6)
+ok	Teinte / force (ombres)	0→0.69  1→3.52	retour:0.00
+?? Teinte / teinte des lumières : plage inconnue (valeur ffe6b0)
+ok	Teinte / force (lumières)	0→0.44  1→2.09	retour:0.00
+ok	Teinte / oranges ternis	0→2.61  0.6→2.59	retour:0.00
+ok	Image / contraste	0→24.66  1.4→14.70	retour:0.00
+ok	Image / saturation	0→10.02  1.6→6.81	retour:0.00
+ok	Image / exposition	0.4→85.51  2.5→36.23	retour:0.00
+ok	Image / gamma	0.6→40.71  1.5→25.50	retour:0.00
+ok	Image / vignettage	0→4.32  1→7.96	retour:0.00
+ok	Image / grain	0→1.98  0.06→6.37	retour:0.00
+ok	Bloom / force	0→0.53  1.5→0.68	retour:0.00
+ok	Bloom / seuil	0.5→0.32  3→0.30	retour:0.00
+ok	Flou de profondeur / actif	false→1.11	retour:0.00
+ok	Flou de profondeur / force	0→1.11  1.5→2.95	retour:0.00
+ok	Flou de profondeur / zone nette	0.2→3.84  3→1.08	retour:0.00
+ok	Brume / densité (vallée)	0→13.33  0.15→31.41	retour:0.00
+ok	Brume / densité (lointain)	0→8.39  0.08→6.60	retour:0.00
+ok	Brume / début (m)	0→56.12  120→8.37	retour:0.00
+?? Brume / couleur basse : plage inconnue (valeur 62728c)
+?? Brume / couleur haute : plage inconnue (valeur 9ba8bb)
+ok	Brume / rayons de soleil	0→5.48  1→15.14	retour:0.00
+?? Brume / lueur (visible face au soleil) : plage inconnue (valeur 0.24)
+ok	Soleil et ambiance / angle (°)	-180→33.97  60→37.83	retour:0.00
+ok	Soleil et ambiance / hauteur (°)	4→30.30  85→36.29	retour:0.00
+ok	Soleil et ambiance / intensité	0→39.88  10→16.63	retour:0.00
+?? Soleil et ambiance / couleur : plage inconnue (valeur ffe8c6)
+ok	Soleil et ambiance / lumière d'ambiance	0→26.38  8→30.63	retour:0.00
+?? Soleil et ambiance / ambiance : ciel : plage inconnue (valeur aeb6c6)
+?? Soleil et ambiance / ambiance : sol : plage inconnue (valeur 6c645a)
+ok	Soleil et ambiance / luminosité du ciel	0→15.22  2→5.21	retour:0.00
+ok	Soleil et ambiance / saturation du ciel	0→0.93  1.2→1.05	retour:0.00
+ok	Soleil et ambiance / lanternes	0→1.09  5→10.49	retour:0.00
+ok	Soleil et ambiance / fenêtres	0→0.18  6→0.28	retour:0.00
+ok	Ombres / actives	false→14.74	retour:0.00
+ok	Ombres / qualité	basse (1024)→1.71  moyenne (2048)→0.87	retour:0.00
+ok	Ombres / douceur	0→0.80  5→3.38	retour:0.00
+?? Ombres / ombre du personnage : plage inconnue (valeur 0.85)
+ok	Personnage / méthode (M)	m1 : planches IA directes→0.30	retour:0.00
+SANS EFFET VISIBLE	Personnage / tourner sur place (T)	true→0.00	retour:0.00
+SANS EFFET VISIBLE	Personnage / vitesse du tour (°/s)	-180→0.00  180→0.00	retour:0.00
+SANS EFFET VISIBLE	Personnage / marcher sur place	true→0.23	retour:0.00
+SANS EFFET VISIBLE	Personnage / vitesse d'animation (1 = pieds calés)	0→0.00  2→0.00	retour:0.00
+SANS EFFET VISIBLE	Personnage / foulée en course (x)	1→0.00  2.5→0.00	retour:0.00
+ok	Personnage / taille (1 = 1,70 m)	0.6→0.34  1.6→1.15	retour:0.00
+SANS EFFET VISIBLE	Personnage / calage au pixel	net lissé, taille libre→0.00  paliers entiers, lissé→0.00  pixel entier (finale)→0.02  aucun (témoin)→0.02	retour:0.00
+SANS EFFET VISIBLE	Personnage / éclairage par la scène	0→0.11  1→0.00	retour:0.00
+SANS EFFET VISIBLE	Personnage / luminosité	0.2→0.19  1.4→0.10	retour:0.00
+SANS EFFET VISIBLE	Personnage / prend la couleur du soleil	0→0.03  1→0.01	retour:0.00
+SANS EFFET VISIBLE	Personnage / lumière minimale	0→0.00  0.6→0.00	retour:0.00
+?? Personnage / liseré chaud côté soleil : plage inconnue (valeur 0.3)
+?? Personnage / penche vers la caméra (° max) : plage inconnue (valeur 22)
+?? Personnage / silhouette si caché : plage inconnue (valeur 0.35)
+SANS EFFET VISIBLE	Personnage / contour renforcé	true→0.04	retour:0.00
+SANS EFFET VISIBLE	Personnage / vitesse de marche	0.5→0.00  6→0.00	retour:0.00
+SANS EFFET VISIBLE	Personnage / vitesse de course	2→0.00  12→0.00	retour:0.00
+ok	Caméra / champ (°)	20→64.03  70→63.52	retour:0.00
+ok	Caméra / personnage plus bas	0→60.14  0.3→58.39	retour:0.00
+SANS EFFET VISIBLE	Caméra / lissage du suivi (s)	0→0.00  0.5→0.00	retour:0.00
+SANS EFFET VISIBLE	Caméra / évite le sol et les terrasses	false→0.00	retour:0.00
+?? Caméra / efface ce qui cache le personnage : plage inconnue (valeur 1)
+?? Caméra / taille du trou : plage inconnue (valeur 1)
+SANS EFFET VISIBLE	Caméra / efface ce qui touche la caméra	false→0.00	retour:0.00
+ok	Qualité / préréglage	bas→14.04  moyen→3.31	retour:0.00
+ok	Qualité / échelle de résolution	0.5→10.57  2→5.30	retour:0.00
+ok	Qualité / anticrénelage	aucun→2.55  MSAA x2→2.45	retour:0.00
+ok	Qualité / occlusion des creux	false→8.34	retour:0.00
+ok	Qualité / lumières des lanternes	false→0.96	retour:0.00
+ok	Qualité / finesse du flou	rapide (16)→0.65  moyenne (20)→0.48  très fine (44)→0.32	retour:0.00
+SANS EFFET VISIBLE	Affichage / compteur	false→0.00	retour:0.00
+SANS EFFET VISIBLE	Affichage / aide des touches (H)	false→0.00	retour:0.00
+console propre

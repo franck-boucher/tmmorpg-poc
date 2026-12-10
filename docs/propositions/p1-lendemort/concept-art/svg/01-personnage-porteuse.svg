@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 420 580" width="840" height="1160">
+  <title>LENDEMORT - Porteuse (classe MVP), marionnette de papier articulée, preuve de faisabilité "art par le code"</title>
+  <!--
+    Écrit à la main (agent), sans image source ni décalque.
+    Règles de la bible (02 §8) appliquées :
+      - 16 jetons de palette uniquement (aucune autre valeur hex dans ce fichier) ;
+      - pas de contour : chaque pièce = aplat + liseré de tranche (Papier 60 %, décalé -1,5 px vers la lumière)
+        + ombre portée (Indigo Nuit 35 %, décalage (2+n, 3+n) px, sans flou pour un acteur) ;
+      - tête = 1/4 de la hauteur (124 -> 218 sur 124 -> 525) ; mains en mitaine ; bottes larges à semelle épaisse ;
+      - rig standard : racine > bassin > torse > tête ; bras (haut, bas, main) ; jambes (haut, bas, pied) ; dos (cercueil) ;
+        chaque pivot porte une goupille visible ;
+      - socle allié : disque plein Turquoise ; test de silhouette à 48 px en encart (noir plein).
+    Les groupes portent les noms du rig pour que l'animation (rotation autour du pivot) soit triviale.
+  -->
+  <defs>
+    <!-- Découpe d'acteur, profondeur n=1 : ombre portée (3,4) + liseré de tranche côté lumière -->
+    <filter id="decoupe" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="3" dy="4" result="o"/>
+      <feFlood flood-color="#23264F" flood-opacity="0.35"/>
+      <feComposite in2="o" operator="in" result="ombre"/>
+      <feOffset in="SourceAlpha" dx="-1.5" dy="-1.5" result="h"/>
+      <feFlood flood-color="#F1E6CF" flood-opacity="0.6"/>
+      <feComposite in2="h" operator="in" result="tranche"/>
+      <feMerge><feMergeNode in="ombre"/><feMergeNode in="tranche"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- Décor : bord déchiré (bruit 2 octaves) + ombre floutée 1 px -->
+    <filter id="dechire" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="11" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feOffset in="d" dx="2" dy="3" result="o"/>
+      <feFlood flood-color="#23264F" flood-opacity="0.35"/>
+      <feComposite in2="o" operator="in"/>
+      <feGaussianBlur stdDeviation="1" result="ombre"/>
+      <feMerge><feMergeNode in="ombre"/><feMergeNode in="d"/></feMerge>
+    </filter>
+    <!-- Grain de papier : un seul "shader" pour tout, fibres légèrement horizontales -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.22 0.9" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.07  0 0 0 0 0.11  0.7 0 0 0 -0.3"/>
+    </filter>
+    <!-- Test de silhouette : tout en Noir Ombre -->
+    <filter id="silhouette">
+      <feFlood flood-color="#15131C"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+    </filter>
+
+    <!-- Goupille de pivot -->
+    <g id="goupille"><circle r="3.4" fill="#E6A374"/><circle r="1.3" fill="#5A5F6B"/></g>
+    <!-- Main en mitaine (pouce + moufle) -->
+    <g id="mitaine">
+      <ellipse cx="9" cy="6" rx="5" ry="7" fill="#E6A374"/>
+      <path d="M-11,0 H11 V13 Q11,27 0,27 Q-11,27 -11,13 Z" fill="#E6A374"/>
+    </g>
+
+    <g id="porteuse">
+      <!-- DOS : le cercueil sanglé en diagonale (rectangle diagonal = marqueur à 48 px) -->
+      <g id="dos_cercueil" filter="url(#decoupe)" transform="translate(122,418) rotate(-64)">
+        <polygon points="0,-24 255,-44 335,-29 335,29 255,44 0,24" fill="#5E2F5B"/>
+        <polygon points="14,-15 250,-32 322,-20 322,20 250,32 14,15" fill="#23264F"/>
+        <!-- dentelle de couvercle personnalisable : ajours de 3 px, un seul aplat -->
+        <polygon points="14,-15 250,-32 322,-20 322,20 250,32 14,15" fill="none" stroke="#F1E6CF" stroke-width="3.2" stroke-dasharray="0.1 7" stroke-linecap="round"/>
+        <circle cx="250" cy="0" r="6" fill="#B3612F"/>
+      </g>
+
+      <!-- BRAS GAUCHE (arrière-plan du personnage) -->
+      <g id="bras_G" transform="translate(160,236) rotate(9)">
+        <g filter="url(#decoupe)"><rect x="-14" y="-6" width="28" height="64" rx="13" fill="#B3612F"/></g>
+        <g id="bras_G_bas" transform="translate(0,54) rotate(4)">
+          <g filter="url(#decoupe)">
+            <rect x="-12" y="-4" width="24" height="54" rx="11" fill="#B3612F"/>
+            <rect x="-12" y="40" width="24" height="9" rx="3" fill="#5A5F6B"/>
+          </g>
+          <g id="main_G" transform="translate(0,50)" filter="url(#decoupe)"><use xlink:href="#mitaine" transform="scale(-1,1)"/></g>
+          <use xlink:href="#goupille"/>
+        </g>
+        <use xlink:href="#goupille"/>
+      </g>
+
+      <!-- JAMBES -->
+      <g id="jambe_G" transform="translate(182,366) rotate(4)">
+        <g filter="url(#decoupe)"><rect x="-15" y="-4" width="30" height="70" rx="12" fill="#5A5F6B"/></g>
+        <g id="jambe_G_bas" transform="translate(0,62) rotate(-3)">
+          <g filter="url(#decoupe)"><rect x="-13" y="-4" width="26" height="58" rx="10" fill="#5A5F6B"/></g>
+          <g id="pied_G" transform="translate(0,48)" filter="url(#decoupe)">
+            <rect x="-16" y="-6" width="32" height="30" rx="4" fill="#23264F"/>
+            <path d="M-24,20 H16 Q30,20 30,30 V34 H-26 V30 Q-26,20 -24,20 Z" fill="#23264F"/>
+            <rect x="-28" y="33" width="60" height="9" rx="2" fill="#5E2F5B"/>
+          </g>
+          <use xlink:href="#goupille"/>
+        </g>
+        <use xlink:href="#goupille"/>
+      </g>
+      <g id="jambe_D" transform="translate(220,366) rotate(-5)">
+        <g filter="url(#decoupe)"><rect x="-15" y="-4" width="30" height="70" rx="12" fill="#5A5F6B"/></g>
+        <g id="jambe_D_bas" transform="translate(0,62) rotate(4)">
+          <g filter="url(#decoupe)"><rect x="-13" y="-4" width="26" height="58" rx="10" fill="#5A5F6B"/></g>
+          <g id="pied_D" transform="translate(0,48)" filter="url(#decoupe)">
+            <rect x="-16" y="-6" width="32" height="30" rx="4" fill="#23264F"/>
+            <path d="M-20,20 H20 Q34,20 34,30 V34 H-22 V30 Q-22,20 -20,20 Z" fill="#23264F"/>
+            <rect x="-24" y="33" width="62" height="9" rx="2" fill="#5E2F5B"/>
+          </g>
+          <use xlink:href="#goupille"/>
+        </g>
+        <use xlink:href="#goupille"/>
+      </g>
+
+      <!-- BASSIN -->
+      <g id="bassin" filter="url(#decoupe)">
+        <path d="M158,338 H242 L246,374 H154 Z" fill="#5A5F6B"/>
+        <rect x="156" y="330" width="88" height="14" rx="3" fill="#3E4A94"/>
+        <rect x="193" y="331" width="14" height="12" rx="2" fill="#E6A374"/>
+      </g>
+
+      <!-- TORSE : veste cuivre rapiécée, épaules larges -->
+      <g id="torse" filter="url(#decoupe)">
+        <path d="M150,226 Q200,212 250,226 L245,300 L239,336 H161 L155,300 Z" fill="#B3612F"/>
+        <rect x="208" y="290" width="20" height="18" rx="2" fill="#E6A374" transform="rotate(7 218 299)"/>
+        <polygon points="180,221 200,248 220,221 211,214 200,229 189,214" fill="#5A5F6B"/>
+      </g>
+      <!-- sangle du cercueil, de l'épaule droite à la hanche gauche -->
+      <g id="sangle" filter="url(#decoupe)">
+        <polygon points="230,220 246,228 171,340 156,332" fill="#23264F"/>
+        <rect x="200" y="268" width="16" height="12" rx="2" fill="#E6A374" transform="rotate(-56 208 274)"/>
+      </g>
+
+      <!-- TÊTE -->
+      <g id="tete">
+        <g filter="url(#decoupe)"><rect x="190" y="204" width="20" height="22" fill="#E6A374"/></g>
+        <g filter="url(#decoupe)"><circle cx="227" cy="196" r="13" fill="#5E2F5B"/></g>
+        <g filter="url(#decoupe)"><ellipse cx="198" cy="182" rx="31" ry="36" fill="#E6A374"/></g>
+        <g filter="url(#decoupe)"><ellipse cx="226" cy="186" rx="6" ry="9" fill="#E6A374"/></g>
+        <!-- visage minimal : un œil ouvert, un clin d'œil, demi-sourire en coin (découpes) -->
+        <ellipse cx="185" cy="190" rx="2.8" ry="3.2" fill="#23264F"/>
+        <path d="M201,190 Q207,186 213,190 Q207,188 201,190 Z" fill="#23264F" stroke="#23264F" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="179" y="179" width="12" height="3" rx="1.5" fill="#5E2F5B" transform="rotate(-8 185 180)"/>
+        <rect x="201" y="179" width="12" height="3" rx="1.5" fill="#5E2F5B" transform="rotate(10 207 180)"/>
+        <path d="M188,203 Q200,209 213,199 Q202,206 188,203 Z" fill="#5E2F5B" stroke="#5E2F5B" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- bonnet de laine ardoise -->
+        <g filter="url(#decoupe)"><path d="M165,176 Q164,126 200,124 Q236,126 234,176 Z" fill="#5A5F6B"/></g>
+        <g filter="url(#decoupe)"><rect x="162" y="164" width="75" height="15" rx="6" fill="#5A5F6B"/></g>
+        <g filter="url(#decoupe)"><rect x="195" y="116" width="12" height="11" rx="3" fill="#5A5F6B"/></g>
+        <use xlink:href="#goupille" x="200" y="222"/>
+      </g>
+
+      <!-- BRAS DROIT (premier plan) : main tenant la sangle -->
+      <g id="bras_D" transform="translate(240,236) rotate(-14)">
+        <g filter="url(#decoupe)"><rect x="-14" y="-6" width="28" height="64" rx="13" fill="#B3612F"/></g>
+        <g id="bras_D_bas" transform="translate(0,54) rotate(38)">
+          <g filter="url(#decoupe)">
+            <rect x="-12" y="-4" width="24" height="54" rx="11" fill="#B3612F"/>
+            <rect x="-12" y="40" width="24" height="9" rx="3" fill="#5A5F6B"/>
+          </g>
+          <g id="main_D" transform="translate(0,50)" filter="url(#decoupe)"><use xlink:href="#mitaine"/></g>
+          <use xlink:href="#goupille"/>
+        </g>
+        <use xlink:href="#goupille"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- PLATEAU -->
+  <rect width="420" height="580" fill="#F1E6CF"/>
+  <g filter="url(#dechire)"><rect x="-10" y="520" width="440" height="70" fill="#5A5F6B"/></g>
+  <!-- socle de combat allié : disque PLEIN turquoise -->
+  <g filter="url(#decoupe)"><ellipse cx="204" cy="524" rx="84" ry="24" fill="#2E8C8A"/></g>
+
+  <use xlink:href="#porteuse"/>
+
+  <!-- ENCART : test de silhouette à 48 px (règle 5 du manifeste) -->
+  <g filter="url(#decoupe)"><rect x="326" y="24" width="76" height="86" rx="4" fill="#E6A374"/></g>
+  <use xlink:href="#porteuse" filter="url(#silhouette)" transform="translate(341,30) scale(0.114)"/>
+  <text x="364" y="102" font-family="Georgia, serif" font-size="10" text-anchor="middle" fill="#15131C">48 px</text>
+
+  <!-- grain unique, par-dessus tout -->
+  <rect width="420" height="580" filter="url(#grain)" opacity="0.25" style="mix-blend-mode:multiply" pointer-events="none"/>
+</svg>

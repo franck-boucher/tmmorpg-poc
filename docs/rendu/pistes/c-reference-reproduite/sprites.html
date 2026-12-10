@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Planche des sprites (code)</title>
+<style>body{margin:0;background:#808080;display:flex;gap:6px;align-items:center;justify-content:center;height:100vh}canvas{image-rendering:pixelated}</style></head><body>
+<script type="module">
+import { sheet, NOMS, SW, SH } from './js/sprites.js';
+const Q = new URLSearchParams(location.search), list = (Q.get('n') || NOMS.join(',')).split(','), k = +(Q.get('k') || 4);
+for (const n of list) { const s = sheet(n), c = document.createElement('canvas'); c.width = SW; c.height = SH; c.getContext('2d').drawImage(s.albedo, 0, 0, SW, SH, 0, 0, SW, SH); c.style.width = SW * k + 'px'; c.style.height = SH * k + 'px'; if (Q.get('flip')) c.style.transform = 'scaleX(-1)'; document.body.appendChild(c); }
+document.title = 'pret';
+</script></body></html>

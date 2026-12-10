@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Gabarit</title>
+<style>html,body{margin:0;overflow:hidden;background:#000}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+</head><body><script type="module">
+import * as THREE from 'three';
+import { creerCamera, construireGabarit, cases, VUE, DX_VOISIN } from '../js/scene.js';
+const mode = new URLSearchParams(location.search).get('mode') || 'couleur';
+const voisin = new URLSearchParams(location.search).has('voisin');
+const r = new THREE.WebGLRenderer({ antialias: mode === 'couleur', preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(VUE.largeur, VUE.hauteur); document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); const cam = creerCamera(undefined, voisin ? DX_VOISIN : 0);
+construireGabarit(scene, voisin);
+if (mode === 'couleur' || mode === 'grille') {
+  scene.background = new THREE.Color(0xa9b4c2); scene.fog = new THREE.Fog(0xa9b4c2, 40, 62);
+  scene.add(new THREE.HemisphereLight(0xdfe6f0, 0x6a5a48, 1.6));
+  const d = new THREE.DirectionalLight(0xfff0d8, 1.6); d.position.set(-8, 14, 10); scene.add(d);
+  if (mode === 'grille') for (const c of cases()) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.92), new THREE.MeshBasicMaterial({ color: c.escalier ? 0xff66aa : 0x66ddff, transparent: true, opacity: 0.6 }));
+    m.rotation.x = -Math.PI / 2; m.position.set(c.x + 0.5, c.y + 0.03, c.z + 0.5); scene.add(m);
+  }
+} else { // profondeur linéaire sur 16 bits (R = poids fort, V = poids faible)
+  r.outputColorSpace = THREE.LinearSRGBColorSpace;
+  scene.background = new THREE.Color(1, 1, 0);
+  scene.overrideMaterial = new THREE.ShaderMaterial({
+    uniforms: { pres: { value: VUE.pres }, loin: { value: VUE.loin } },
+    vertexShader: 'varying float vz; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vz = -mv.z; gl_Position = projectionMatrix*mv; }',
+    fragmentShader: 'varying float vz; uniform float pres, loin; void main(){ float d = clamp((vz-pres)/(loin-pres),0.,1.)*65535.; float hi = floor(d/256.); gl_FragColor = vec4(hi/255., (d-hi*256.)/255., 0., 1.); }',
+  });
+}
+r.render(scene, cam);
+</script></body></html>

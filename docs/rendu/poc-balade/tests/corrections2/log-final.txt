@@ -1,0 +1,16 @@
+ok   touche W : 1.33 m
+ok   touche flèche haut : 1.32 m
+ok   touche A : 1.33 m
+ok   touche D : 1.36 m
+ok   touche S : 1.32 m
+ok   W+S = arrêt
+ok   course : 4.6 m/s
+ok   souris : lacet et tangage : lacet 63°, tangage 20°
+ok   molette : zoom 13.00 → 9.35
+ok   touche R : retour au départ : x 0.00 z 13.60 zoom 13.00
+ok   bouton « Revenir au départ »
+ok   le clavier revient au jeu après le bouton
+ok   Réinitialiser les réglages
+ok   réglage gardé au rechargement : doré 0.6
+ok   position gardée au rechargement
+console propre

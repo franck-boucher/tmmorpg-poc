@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Planche des sprites (peints par le code)</title>
+<style>body{margin:0;background:#3a3c44;color:#ddd;font:12px ui-monospace,Menlo,monospace}canvas{image-rendering:pixelated;display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script type="module">
+import { makeSheet, SW, SH } from './js/actors.js';
+const x = document.getElementById('c').getContext('2d'); x.imageSmoothingEnabled = false;
+const kinds = ['gardien', 'archere', 'mage', 'soigneuse', 'oublie1', 'oublie2', 'chevalier'];
+kinds.forEach((k, i) => { const s = makeSheet(k, i > 3); x.drawImage(s.albedo1, 0, 0, SW, SH, 10 + i * 226, 10, SW * 3.5, SH * 3.5); x.drawImage(s.albedo1, SW, 0, SW, SH, 10 + i * 226, 310, SW * 2, SH * 2); x.drawImage(s.normal, SW * 8, 0, SW * 4, SH * 4, 10 + i * 226 + 100, 310, SW * 2 * 0.8, SH * 2 * 0.8); x.drawImage(s.albedo1, 0, 0, SW * 4, SH, 10 + (i % 4) * 390, 500 + Math.floor(i / 4) * 190, SW * 4 * 1.5, SH * 1.5); x.fillStyle = '#ddd'; x.fillText(k, 12 + i * 226, 306); });
+</script></body></html>

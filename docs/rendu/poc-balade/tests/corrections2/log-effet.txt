@@ -1,0 +1,6 @@
+doré de 0 à 1 : différence moyenne 15.2 / 255, 65.7 % des pixels changent
+pivot du contraste de 0.25 à 0.6 : différence moyenne 33.5 / 255, 96.9 % des pixels changent
+contraste de 0 à 1.6 : différence moyenne 37.6 / 255, 95.4 % des pixels changent
+bloom force de 0 à 3 : différence moyenne 2.5 / 255, 4.2 % des pixels changent
+bloom seuil de 0.3 à 3 : différence moyenne 2.8 / 255, 8.8 % des pixels changent
+fenêtres (jour) de 0 à 6 : différence moyenne 0.7 / 255, 1.5 % des pixels changent

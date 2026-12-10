@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Export d'un sprite dessiné par le code</title></head>
+<body>
+<pre id="out"></pre>
+<script type="module">
+// Exporte la frame 0 d'un sprite du prototype en PNG (base64), à l'échelle 1 et à l'échelle s, fond transparent.
+import { makeActorSheet } from '../../hd2d-poc/js/actors.js';
+const Q = new URLSearchParams(location.search);
+const k = Q.get('k') || 'guerrier', s = +(Q.get('s') || 8);
+const sh = makeActorSheet(k, Q.get('v') || undefined);
+const res = {};
+for (const sc of [1, s]) {
+  const c = document.createElement('canvas'); c.width = sh.w * sc; c.height = sh.h * sc;
+  const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
+  x.drawImage(sh.albedo, 0, 0, sh.w, sh.h, 0, 0, c.width, c.height);
+  res['x' + sc] = c.toDataURL('image/png');
+}
+document.getElementById('out').textContent = JSON.stringify(res);
+</script>
+</body></html>

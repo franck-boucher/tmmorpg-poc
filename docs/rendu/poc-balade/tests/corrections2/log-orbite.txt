@@ -1,0 +1,7 @@
+464 vues (58 positions x 8 lacets, zoom 14, tangage 10°)
+caméra sous le terrain : 0
+caméra à moins de 4,4 m : 18 (-17,-16 lacet 90 : 2.9 m) (-17,-16 lacet 135 : 3.3 m) (-12,-31 lacet 180 : 3.9 m) (-12,-31 lacet 225 : 4.0 m) (-7,-31 lacet 180 : 3.9 m) (-7,-31 lacet 225 : 4.0 m) (-2,-31 lacet 180 : 3.9 m) (-2,-31 lacet 225 : 4.0 m) (-2,-11 lacet 135 : 3.8 m) (3,-31 lacet 180 : 3.9 m) (3,-31 lacet 225 : 4.0 m) (3,-11 lacet 225 : 4.3 m)
+vues glissées sur le côté (écart de lacet > 5°) : 22 (-12,-31 lacet 135 : -20°, 5.0 m) (-12,-31 lacet 180 : 58°, 3.9 m) (-12,-31 lacet 225 : 17°, 4.0 m) (-7,-31 lacet 135 : -20°, 5.0 m) (-7,-31 lacet 180 : 58°, 3.9 m) (-7,-31 lacet 225 : 17°, 4.0 m) (-2,-31 lacet 135 : -20°, 5.0 m) (-2,-31 lacet 180 : 58°, 3.9 m) (-2,-31 lacet 225 : 17°, 4.0 m) (3,-31 lacet 135 : -20°, 5.0 m) (3,-31 lacet 180 : 58°, 3.9 m) (3,-31 lacet 225 : 17°, 4.0 m)
+levée de plus de 16° : 21
+distance moyenne 13.0 m, pleine distance (>13,5 m) : 83 %
+console propre

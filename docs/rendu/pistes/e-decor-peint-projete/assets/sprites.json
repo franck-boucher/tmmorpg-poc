@@ -1,0 +1,49 @@
+{
+ "caseL": 112,
+ "caseH": 128,
+ "n": 7,
+ "sprites": {
+  "gardien": {
+   "case": 0,
+   "l": 60,
+   "h": 113,
+   "pied": 55.5
+  },
+  "archere": {
+   "case": 1,
+   "l": 58,
+   "h": 103,
+   "pied": 55.5
+  },
+  "mage": {
+   "case": 2,
+   "l": 54,
+   "h": 111,
+   "pied": 56.0
+  },
+  "soigneuse": {
+   "case": 3,
+   "l": 51,
+   "h": 102,
+   "pied": 56.0
+  },
+  "oublie1": {
+   "case": 4,
+   "l": 59,
+   "h": 83,
+   "pied": 56.5
+  },
+  "oublie2": {
+   "case": 5,
+   "l": 52,
+   "h": 91,
+   "pied": 56.5
+  },
+  "chevalier": {
+   "case": 6,
+   "l": 70,
+   "h": 94,
+   "pied": 56.0
+  }
+ }
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Gardien, 8 directions (méthode 2 : mannequin 3D)</title>
+<style>
+  html, body { margin: 0; background: #2a2c30; color: #e8e6e0; font: 13px/1.4 system-ui, sans-serif; }
+  canvas { display: block; image-rendering: pixelated; }
+  #barre { position: fixed; left: 8px; bottom: 8px; background: #000a; padding: 6px 8px; border-radius: 6px; }
+  button { font: inherit; margin-right: 4px; padding: 3px 9px; background: #444; color: #eee; border: 1px solid #777; border-radius: 4px; cursor: pointer; }
+  button.actif { background: #c9a45a; color: #111; }
+</style></head><body>
+<canvas id="c" width="1600" height="1470"></canvas>
+<div id="barre">
+  <button id="vb">variante b : redessinée par l'IA</button><button id="va">variante a : rendu 3D réduit</button>
+  <button id="pause">pause</button><button id="lent">ralenti x0,25</button> <span id="info"></span>
+</div>
+<script type="module">
+// Aperçu : les 8 directions du Gardien, en x1 et x4, sur fond neutre et sur un morceau du décor de la finale.
+// Options d'URL : ?v=a (variante a), ?t=1.3 (fige l'animation à cet instant, pour les captures).
+const Q = new URLSearchParams(location.search);
+const cv = document.getElementById('c'), g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+const charge = src => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; });
+const variantes = {};
+for (const [v, nom] of [['b', 'gardien'], ['a', 'gardien_a']]) {
+  try { variantes[v] = { meta: await (await fetch(`sprites/${nom}.json`)).json(), img: await charge(`sprites/${nom}.png`) }; } catch (e) { console.log('variante absente', v); }
+}
+const decor = await charge('assets/decor.jpg');
+let V = Q.get('v') || 'b', pause = false, lent = 1, temps = 0, dernier = performance.now();
+const fige = Q.has('t') ? +Q.get('t') : null;
+const maj = () => { for (const k of ['a', 'b']) document.getElementById('v' + k).classList.toggle('actif', V === k); };
+document.getElementById('va').onclick = () => { V = 'a'; maj(); }; document.getElementById('vb').onclick = () => { V = 'b'; maj(); };
+document.getElementById('pause').onclick = () => { pause = !pause; }; document.getElementById('lent').onclick = e => { lent = lent === 1 ? 0.25 : 1; e.target.classList.toggle('actif', lent !== 1); };
+maj();
+
+// dessine une image d'animation, l'ancre (point du sol sous le personnage) posée en (x, y)
+function sprite(v, anim, dir, t, x, y, zoom) {
+  const { meta: m, img } = variantes[v], a = m.anims[anim], i = Math.floor(t * a.ips) % a.n, ligne = m.lignes[`${anim}_${dir}`];
+  g.drawImage(img, i * m.celluleL, ligne * m.celluleH, m.celluleL, m.celluleH, Math.round(x - m.ancre.x * zoom), Math.round(y - m.ancre.y * zoom), m.celluleL * zoom, m.celluleH * zoom);
+}
+function ombre(x, y, zoom) { g.fillStyle = 'rgba(10,12,20,0.32)'; g.beginPath(); g.ellipse(x, y, 13 * zoom, 4.5 * zoom, 0, 0, 7); g.fill(); }
+function texte(s, x, y, c = '#1b1d22', t = 13) { g.fillStyle = c; g.font = `${t}px system-ui, sans-serif`; g.fillText(s, x, y); }
+const VEC = { S: [0, 1], SE: [1, 1], E: [1, 0], NE: [1, -1], N: [0, -1], NO: [-1, -1], O: [-1, 0], SO: [-1, 1] };
+
+function dessine() {
+  const m = variantes[V].meta, D = m.directions, t = temps;
+  // ---------- moitié gauche : fond neutre ----------
+  g.fillStyle = '#7a7f86'; g.fillRect(0, 0, 800, 1470);
+  texte(`Gardien, variante ${V} (${m.methode.split(' : ')[1]}) : cellule ${m.celluleL} x ${m.celluleH} px, ancre (${m.ancre.x}, ${m.ancre.y}), ${m.couleurs} couleurs`, 16, 20);
+  texte('x1, marche (8 images, ' + m.anims.marche.ips + ' images/s)', 16, 44); texte('x1, attente (4 images)', 16, 138);
+  D.forEach((d, i) => { const x = 60 + i * 88; sprite(V, 'marche', d, t, x, 118, 1); texte(d, x - 6, 58, '#33363c', 11); sprite(V, 'attente', d, t, x, 212, 1); });
+  texte('x4, marche', 16, 240);
+  D.forEach((d, i) => { const x = 210 + (i % 2) * 380, y = 512 + (i >> 1) * 296; g.fillStyle = '#6e737a'; g.fillRect(x - 148, y - 268 + 4, 296, 288);
+    g.fillStyle = '#5d6269'; g.fillRect(x - 148, y, 296, 1);   // ligne de l'ancre : le point du sol sous le personnage, au même pixel sur toutes les images
+    sprite(V, 'marche', d, t, x, y, 4); texte(d, x - 140, y - 244, '#22252a', 15); });
+  // ---------- moitié droite : sur le décor de la finale ----------
+  g.fillStyle = '#16181c'; g.fillRect(800, 0, 800, 1470);
+  g.drawImage(decor, 800, 0);
+  texte('Décor de la finale à sa taille réelle, sprites en x2 (échelle du jeu). Le Gardien d\'origine est au centre de l\'image.', 808, 448, '#d8d4c8', 12);
+  D.forEach((d, i) => { const x = 880 + i * 92, y = (i % 2 ? 362 : 318) + (i > 5 ? -10 : 0); ombre(x, y, 2); sprite(V, 'marche', d, t + i * 0.13, x, y, 2); });
+  // zoom x2 du décor, sprites x4, patrouille en octogone à la vitesse qui évite le glissement des pieds
+  const zy = 470, zh = 500; g.drawImage(decor, 150, 190, 400, zh / 2, 800, zy, 800, zh);
+  texte('Décor agrandi x2, sprite x4 : il fait le tour d\'un octogone, une direction par côté, à ' + m.anims.marche.vitesseMS.toFixed(2).replace('.', ',') + ' m/s (un cycle de marche par côté).', 808, zy + zh + 18, '#d8d4c8', 12);
+  { const ordre = ['E', 'NE', 'N', 'NO', 'O', 'SO', 'S', 'SE'], cyc = m.anims.marche.dureeS, k = Math.floor(t / cyc) % 8, u = (t / cyc) % 1;
+    const pas = m.anims.marche.fouleeM * m.pxParMetre * 4, ky = Math.sin(m.plongeeCamera * Math.PI / 180), n = v => { const l = Math.hypot(v[0], v[1]); return [v[0] / l, v[1] / l]; };
+    let x = 1200 - pas / 2, y = zy + 430;
+    for (let j = 0; j < k; j++) { const v = n(VEC[ordre[j]]); x += v[0] * pas; y += v[1] * pas * ky; }
+    const v = n(VEC[ordre[k]]); x += v[0] * pas * u; y += v[1] * pas * ky * u;
+    ombre(x, y, 4); sprite(V, 'marche', ordre[k], t, x, y, 4); }
+  // comparaison a / b
+  const cy = zy + zh + 40; g.fillStyle = '#7a7f86'; g.fillRect(800, cy, 800, 1470 - cy);
+  texte('Les deux variantes côte à côte, x4 (à gauche a : rendu 3D réduit ; à droite b : redessinée par l\'IA)', 808, cy + 18);
+  [['SO', 0], ['E', 1]].forEach(([d, j]) => { for (const [v, k] of [['a', 0], ['b', 1]]) if (variantes[v]) { const x = 900 + j * 400 + k * 190, y = cy + 340; sprite(v, 'marche', d, t, x, y, 4); texte(v + ' · ' + d, x - 20, y + 30, '#22252a', 14); } });
+}
+let n = 0, t0 = performance.now();
+function boucle(now) {
+  const dt = Math.min(0.1, (now - dernier) / 1000); dernier = now; if (!pause) temps += dt * lent; if (fige !== null) temps = fige;
+  dessine(); n++; if (now - t0 > 500) { document.getElementById('info').textContent = Math.round(n * 1000 / (now - t0)) + ' images/s'; n = 0; t0 = now; }
+  requestAnimationFrame(boucle);
+}
+requestAnimationFrame(boucle); window.pret = true;
+</script></body></html>

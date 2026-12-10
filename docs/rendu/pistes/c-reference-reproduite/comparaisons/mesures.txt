@@ -1,0 +1,51 @@
+maison tour 2
+silhouette 39 %   couleurs 35 %   densité de détail 13 % (réf 36.5 / code 4.8)   luminosité réf 77 / code 101
+FIDÉLITÉ (moyenne) : 29 %
+maison tour 3
+silhouette 47 %   couleurs 76 %   densité de détail 81 % (réf 36.5 / code 29.7)   luminosité réf 77 / code 83
+FIDÉLITÉ (moyenne) : 68 %
+maison tour 4
+silhouette 52 %   couleurs 67 %   densité de détail 81 % (réf 36.5 / code 29.4)   luminosité réf 77 / code 88
+FIDÉLITÉ (moyenne) : 66 %
+maison tour 5
+silhouette 52 %   couleurs 76 %   densité de détail 67 % (réf 36.5 / code 24.5)   luminosité réf 77 / code 66
+FIDÉLITÉ (moyenne) : 65 %
+escalier tour 1
+silhouette 25 %   couleurs 80 %   densité de détail 96 % (réf 34.1 / code 35.5)   luminosité réf 102 / code 108
+FIDÉLITÉ (moyenne) : 67 %
+props tour 1
+silhouette 21 %   couleurs 45 %   densité de détail 62 % (réf 31.7 / code 19.7)   luminosité réf 69 / code 103
+FIDÉLITÉ (moyenne) : 43 %
+vegetal tour 1
+silhouette 11 %   couleurs 76 %   densité de détail 89 % (réf 33.6 / code 29.8)   luminosité réf 69 / code 64
+FIDÉLITÉ (moyenne) : 59 %
+maison tour 6
+silhouette 51 %   couleurs 63 %   densité de détail 55 % (réf 36.5 / code 20.2)   luminosité réf 77 / code 60
+FIDÉLITÉ (moyenne) : 57 %
+escalier tour 2
+silhouette 31 %   couleurs 55 %   densité de détail 73 % (réf 34.1 / code 24.8)   luminosité réf 102 / code 77
+FIDÉLITÉ (moyenne) : 53 %
+props tour 2
+silhouette 16 %   couleurs 52 %   densité de détail 56 % (réf 31.7 / code 17.8)   luminosité réf 69 / code 85
+FIDÉLITÉ (moyenne) : 42 %
+vegetal tour 2
+silhouette 12 %   couleurs 76 %   densité de détail 86 % (réf 33.6 / code 28.8)   luminosité réf 69 / code 69
+FIDÉLITÉ (moyenne) : 58 %
+maison tour 7
+silhouette 53 %   couleurs 68 %   densité de détail 63 % (réf 36.5 / code 22.9)   luminosité réf 77 / code 61
+FIDÉLITÉ (moyenne) : 61 %
+escalier tour 3
+silhouette 30 %   couleurs 67 %   densité de détail 78 % (réf 34.1 / code 26.7)   luminosité réf 102 / code 78
+FIDÉLITÉ (moyenne) : 59 %
+props tour 3
+silhouette 20 %   couleurs 65 %   densité de détail 59 % (réf 31.7 / code 18.7)   luminosité réf 69 / code 88
+FIDÉLITÉ (moyenne) : 48 %
+vegetal tour 3
+silhouette 11 %   couleurs 73 %   densité de détail 88 % (réf 33.6 / code 38.0)   luminosité réf 69 / code 69
+FIDÉLITÉ (moyenne) : 58 %
+vegetal tour 4
+silhouette 17 %   couleurs 73 %   densité de détail 86 % (réf 33.6 / code 38.8)   luminosité réf 69 / code 71
+FIDÉLITÉ (moyenne) : 59 %
+maison tour 8
+silhouette 47 %   couleurs 60 %   densité de détail 71 % (réf 36.5 / code 25.9)   luminosité réf 77 / code 52
+FIDÉLITÉ (moyenne) : 59 %

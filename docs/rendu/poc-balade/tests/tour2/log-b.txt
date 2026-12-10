@@ -1,0 +1,48 @@
+pressoir -0.68 -17.18 marche
+pressoir -1.35 -18.33 marche
+pressoir -2.01 -19.48 marche
+pressoir -2.68 -20.63 marche
+pressoir -3.56 -22.17 marche
+pressoir -4.23 -23.32 marche
+pressoir -4.89 -24.47 marche
+coin NO esplanade, poussé en diagonale : anims attente dirs NO x -13.993 -13.993 z -31.993 -31.993 vit max 0.00
+glisse le long du mur (W+A contre mur maison H1) anims marche dir NO vitesse 1.34 de -5.19 -9.52 à -6.52 -11.13
+escalier dos: fin (0.00, -14.14, y 4.00) 359 img, à-coups écran 4 (max 2.30 px/img²), pas vertical max 3.6 cm/img, dirs S>SO>O>NO>N
+escalier cote: fin (0.00, -14.46, y 4.00) 368 img, à-coups écran 12 (max 3.98 px/img²), pas vertical max 3.5 cm/img, dirs O>NO>N>NE>E
+touche T, 8 s à 45°/s : SO>S>SE>E>NE>N>NO>O>SO>S
+balayage regard 15..30° : SSSSSSSSSSSSSSSSSSSSSSSSSSSESESESESE
+rotation en marchant sur la place : directions S>SO>O>NO>N | à-coups écran 170/235 (max 0.80)
+pieds marche: 4.91 m en 156 img, 34 changements d'image, 4 cycles -> 1.23 m par cycle, 14 cm par image d'animation, vitesse 1.90
+pieds course: 11.57 m en 157 img, 50 changements d'image, 6 cycles -> 1.93 m par cycle, 23 cm par image d'animation, vitesse 4.60
+porte H1 ["-11.40","-5.95","N"]
+porte H2 ["9.65","-5.95","N"]
+porte H1-loin ["-11.40","-5.95","S"]
+porte hotel ["0.00","13.60","N"]
+mur porteH1-cam-dans-maison dist 14.00 levée 11
+mur ruelle-90 dist 14.00 levée 0
+mur ruelle-0 dist 14.00 levée 0
+mur pied-esplanade-180 dist 4.50 levée 0
+mur rueEst-0 dist 18.00 levée 0
+mur rueEst-180 dist 18.00 levée 3
+mur cour-270 dist 8.60 levée 15
+mur boutEst-90 dist 14.60 levée 15
+mur vigne-bas-180 dist 7.40 levée 0
+mur zoommax-plongee dist 32.00 levée 0
+mur zoommin-rasant dist 3.50 levée 0
+mur zoommax-rasant dist 32.00 levée 9
+mur esplanade-vers-sud dist 20.00 levée 3
+mur face-soleil dist 20.00 levée 0
+mur place-nord dist 20.00 levée 0
+heure=gris {"appels":119,"triangles":1073848,"texMs":37,"geoMs":243,"trisConstruits":536708,"gpu":"ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)","taille":[1600,900]}
+heure=nuit {"appels":119,"triangles":1073848,"texMs":37,"geoMs":239,"trisConstruits":536708,"gpu":"ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)","taille":[1600,900]}
+preset=bas {"appels":118,"triangles":1073846,"texMs":36,"geoMs":241,"trisConstruits":536708,"gpu":"ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)","taille":[1200,675]}
+preset=moyen {"appels":119,"triangles":1073848,"texMs":37,"geoMs":236,"trisConstruits":536708,"gpu":"ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)","taille":[1600,900]}
+preset=haut {"appels":119,"triangles":1073848,"texMs":37,"geoMs":234,"trisConstruits":536708,"gpu":"ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)","taille":[1600,900]}
+avant rechargement [0.8,1.3] 1.62 11.23 -35
+après rechargement (sans paramètre) [0.8,1.3] 1.62 11.23 -35
+après Réinitialiser [0.34,1.05,"fin de journée","haut"] position 1.62 11.23 (inchangée ?)
+W juste après le clic Réinitialiser : déplacement 1.33
+curseur contraste glissé à la souris -> 1.32
+W juste après le curseur : déplacement 1.33
+molette au-dessus du panneau : zoom 13.00 -> 13.00
+console propre

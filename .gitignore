@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Captures intermédiaires des tests du POC (~700 Mo) : régénérables, on garde les scripts
+docs/rendu/poc-balade/tests/**/*.png
+docs/rendu/poc-balade/tests/**/*.jpg

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Modèle 3D généré rendu en sprites pixel par le code</title>
+<style>
+  body { margin: 0; padding: 18px; background: #241c2e; color: #eadfca; font: 13px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 15px; margin: 0 0 10px; font-weight: 600; }
+  .row { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 12px; }
+  canvas { image-rendering: pixelated; display: block; background: #3b3150; }
+  small { opacity: .75; display: block; margin: 2px 0 10px; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head><body>
+<h1>Pipeline (c) : modèle 3D généré par IA, rendu en sprites pixel par le code (8 directions, palette du jeu, contour)</h1>
+<div id="raw" class="row"></div><small>rendu 3D brut, basse résolution (avant palette)</small>
+<div id="pix" class="row"></div><small>après palette verrouillée + contour sélectif (même règles que le peintre de code)</small>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { makeActorSheet, ACTOR_KINDS } from '../../hd2d-poc/js/actors.js';
+import { INK } from '../../hd2d-poc/js/painter.js';
+const Q = new URLSearchParams(location.search);
+const SW = +(Q.get('w') || 40), SH = +(Q.get('h') || 48), K = 6;
+
+// palette du jeu (couleurs des sprites dessinés par le code)
+const pal = new Map();
+for (const k of ACTOR_KINDS) { const sh = makeActorSheet(k), d = sh.albedo.getContext('2d').getImageData(0, 0, sh.albedo.width, sh.albedo.height).data; for (let i = 0; i < d.length; i += 4) if (d[i + 3]) pal.set((d[i] << 16) | (d[i + 1] << 8) | d[i + 2], [d[i], d[i + 1], d[i + 2]]); }
+const PAL = [...pal.values()];
+const near = (r, g, b) => { let best = PAL[0], bd = 1e9; for (const p of PAL) { const d = 0.3 * (p[0] - r) ** 2 + 0.59 * (p[1] - g) ** 2 + 0.11 * (p[2] - b) ** 2; if (d < bd) { bd = d; best = p; } } return best; };
+
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, alpha: true });
+renderer.setSize(SW, SH); renderer.setClearColor(0x000000, 0); renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xb8c4ff, 0x6a4a3a, 1.2));
+const key = new THREE.DirectionalLight(0xffe2c0, 3.2); key.position.set(-2, 3, 2.5); scene.add(key);
+const gltf = await new GLTFLoader().loadAsync(Q.get('src') || 'c-3d-guerrier.glb' /* modèle de 17 Mo non versionné : le régénérer avec fal (voir la note) */);
+const model = gltf.scene;
+const box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+model.position.sub(ctr); const pivot = new THREE.Group(); pivot.add(model); scene.add(pivot);
+const hh = size.y * 0.56, cam = new THREE.OrthographicCamera(-hh * SW / SH, hh * SW / SH, hh, -hh, 0.01, 100);
+cam.position.set(0, size.y * 0.55, size.y * 2.2); cam.lookAt(0, 0, 0); // vue plongeante 3/4 comme en tactique
+
+for (let dir = 0; dir < 8; dir++) {
+  pivot.rotation.y = (dir * Math.PI) / 4;
+  renderer.render(scene, cam);
+  const src = renderer.domElement;
+  const c = document.createElement('canvas'); c.width = SW; c.height = SH; const x = c.getContext('2d'); x.drawImage(src, 0, 0);
+  const big = (cv) => { const b = document.createElement('canvas'); b.width = SW * K; b.height = SH * K; const bx = b.getContext('2d'); bx.imageSmoothingEnabled = false; bx.drawImage(cv, 0, 0, b.width, b.height); return b; };
+  document.getElementById('raw').append(big(c));
+  const id = x.getImageData(0, 0, SW, SH), d = id.data, A = new Uint8Array(SW * SH);
+  for (let i = 0; i < SW * SH; i++) { if (d[i * 4 + 3] > 128) { const p = near(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]); d[i * 4] = p[0]; d[i * 4 + 1] = p[1]; d[i * 4 + 2] = p[2]; d[i * 4 + 3] = 255; A[i] = 1; } else d[i * 4 + 3] = 0; }
+  for (let y = 0; y < SH; y++) for (let xx = 0; xx < SW; xx++) {
+    const i = y * SW + xx; if (A[i]) continue;
+    for (const [a, b] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const X = xx + a, Y = y + b; if (X < 0 || Y < 0 || X >= SW || Y >= SH || !A[Y * SW + X]) continue; const j = Y * SW + X; for (let k = 0; k < 3; k++) d[i * 4 + k] = Math.round(d[j * 4 + k] * 0.22 + INK[k] * 0.775); d[i * 4 + 3] = 255; break; }
+  }
+  x.putImageData(id, 0, 0); document.getElementById('pix').append(big(c));
+}
+document.title = 'OK';
+</script></body></html>

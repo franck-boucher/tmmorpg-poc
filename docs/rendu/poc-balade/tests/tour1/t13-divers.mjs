@@ -1,0 +1,11 @@
+import { ouvrir, page, pause, etat, tenir, shot, f } from './lib.mjs';
+const b = await ouvrir(), err = [];
+const v = async (nom, q) => { const p = await page(b, 'defaut=1&ui=0&' + q, err); await pause(900); await shot(p, nom); const e = await etat(p), o = await p.evaluate('[window.__orb.tangage*57.3, window.__orb.leve*57.3]'); console.log(nom, 'dist', f(e.dist), 'zoom', f(e.zoom), 'tangage', f(o[0], 0), '+levée', f(o[1], 0), 'échelle', f(e.echelle)); await p.close(); };
+await v('13-plongee-contre-mur.png', 'x=15&z=-2.72&lacet=0&tangage=60&zoom=8');
+await v('13-plongee-place.png', 'x=0&z=3&lacet=0&tangage=72&zoom=12');
+await v('13-rasant-place.png', 'x=0&z=3&lacet=0&tangage=1&zoom=12');
+await v('13-zoom-max.png', 'x=0&z=3&lacet=30&tangage=20&zoom=48');
+await v('13-derriere-maison.png', 'x=20&z=-1.5&lacet=180&tangage=9&zoom=18.5');
+await v('13-ruelle-defaut.png', 'x=-20&z=-7&lacet=0&tangage=9&zoom=18.5');
+await v('13-sans-evitement-rue.png', 'x=18&z=0&lacet=0&tangage=9&zoom=18.5&camera.evitement=0');
+await b.close();

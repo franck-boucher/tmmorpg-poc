@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piste D : modèles 3D IA rendus en pixel art</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #14121a; }
+  #vue canvas { display: block; }
+  #hud { position: fixed; inset: 0; pointer-events: none; font: 600 13px/1.25 ui-monospace, "SF Mono", Menlo, monospace; color: #efe4cc; letter-spacing: .04em; }
+  .panneau { position: absolute; background: rgba(20, 18, 26, .8); border: 2px solid #9a7c48; box-shadow: 0 0 0 2px #14121a; }
+  #tour { left: 20px; top: 18px; padding: 8px 12px 10px; }
+  #tour .t { font-size: 11px; color: #c9a35c; text-transform: uppercase; letter-spacing: .16em; margin-bottom: 6px; }
+  #ordre { display: flex; gap: 5px; }
+  .pt { border: 2px solid #4a4250; background: #2a2630; line-height: 0; }
+  .pt canvas { image-rendering: pixelated; display: block; }
+  .pt.on { border-color: #ffd98a; box-shadow: 0 0 8px rgba(255, 200, 90, .5); }
+  .pt.ennemi { border-color: #6a1f2a; }
+  #sorts { left: 50%; transform: translateX(-50%); bottom: 18px; padding: 7px; display: flex; gap: 6px; align-items: center; }
+  .sp { width: 40px; height: 40px; border: 2px solid #4a4250; background: #2a2630; display: grid; place-items: center; font-size: 17px; position: relative; }
+  .sp.sel { border-color: #ffd98a; box-shadow: 0 0 8px rgba(255, 200, 90, .55); }
+  .sp small { position: absolute; right: 2px; bottom: 0; font-size: 9px; color: #6fd6f2; }
+  .sp.off { opacity: .35; }
+  #sorts .pa { font-size: 11px; color: #c9a35c; padding: 0 8px 0 4px; letter-spacing: .12em; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="vue"></div>
+<div id="hud">
+  <div id="tour" class="panneau"><div class="t">Tour 2 · au Gardien de jouer</div><div id="ordre"></div></div>
+  <div id="sorts" class="panneau">
+    <div class="pa">PA 4/6</div>
+    <div class="sp sel">⚔<small>3</small></div><div class="sp">⛨<small>2</small></div><div class="sp">➶<small>2</small></div><div class="sp off">✦<small>4</small></div><div class="sp">⟳<small>1</small></div>
+  </div>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

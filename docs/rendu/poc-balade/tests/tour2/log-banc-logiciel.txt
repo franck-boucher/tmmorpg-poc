@@ -1,0 +1,2 @@
+[logiciel] haut: 25 img, moy 767.97 ms (1.3 i/s), médiane 816.60, p95 900.10, p99 916.70, pire 916.70, tenues à 60: 0.0 %, coût réel 823.10 ms, 68 appels, 537k tri, 1600x900, ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)
+console propre

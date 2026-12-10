@@ -1,0 +1,27 @@
+ok	[place soleil] taille (1 = 1,70 m)	0.6→48.53  1.6→56.01	retour 0.00
+ok	[place soleil] calage au pixel	net lissé, taille libre→26.87  paliers entiers, lissé→26.87  pixel entier (finale)→26.79  aucun (témoin)→26.91	retour 0.00
+ok	[place soleil] éclairage par la scène	0→15.53	retour 0.00
+ok	[place soleil] luminosité	0.2→25.76  1.4→14.66	retour 0.00
+ok	[place soleil] prend la couleur du soleil	0→3.62  1→0.98	retour 0.00
+SANS EFFET	[place soleil] lumière minimale	0→0.00  0.6→0.00	retour 0.00
+ok	[place soleil] liseré chaud côté soleil	0→0.36  1→1.07	retour 0.00
+ok	[place soleil] contour renforcé	true→5.66	retour 0.00
+ok	[place soleil] ombre du personnage	0→3.02	retour 0.00
+ok	[place soleil] penche vers la caméra (° max)	0→14.44  55→0.00	retour 0.00
+ok	[place soleil] méthode (M)	m1 : planches IA directes→42.96	retour 0.00
+SANS EFFET	[place soleil] force	0→0.00  1.5→0.00	retour 0.00
+ok	[place soleil] seuil	0.5→0.64  3→0.00	retour 0.00
+SANS EFFET	[place soleil] fenêtres	0→0.00  6→0.00	retour 0.00
+SANS EFFET	[place soleil] lueur (visible face au soleil)	0→0.00  1→0.00	retour 0.00
+ok	[place soleil] silhouette si caché	0→0.25  1→0.48	retour 0.00
+SANS EFFET	[place soleil] efface ce qui cache le personnage	0→0.00	retour 0.00
+SANS EFFET	[place soleil] taille du trou	0.5→0.00  2→0.00	retour 0.00
+ok	[nuit ruelle] lumière minimale	0→3.02  0.6→6.85	retour 0.00
+SANS EFFET	[nuit ruelle] lanternes	0→0.00  5→0.00	retour 0.00
+SANS EFFET	[nuit ruelle] fenêtres	0→0.00  6→0.00	retour 0.00
+ok	[derrière maison] efface ce qui cache le personnage	0→25.73  0.5→18.54	retour 0.00
+SANS EFFET	[derrière maison] taille du trou	0.5→0.00  2→0.00	retour 0.00
+SANS EFFET	[derrière maison] silhouette si caché	0→0.01  1→0.01	retour 0.00
+SANS EFFET	[derrière maison] évite le sol et les terrasses	false→0.00	retour 0.00
+SANS EFFET	[derrière maison] efface ce qui touche la caméra	false→0.00	retour 0.00
+console propre

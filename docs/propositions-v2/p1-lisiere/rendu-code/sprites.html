@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Planche des sprites dessinés par le code</title>
+<style>
+  body { margin: 0; background: #2a2236; color: #e8dcc8; font: 14px/1.4 system-ui, sans-serif; padding: 16px; }
+  h1 { font-size: 16px; font-weight: 600; margin: 0 0 12px; }
+  .row { display: flex; gap: 18px; align-items: flex-end; margin-bottom: 14px; flex-wrap: wrap; }
+  .cell { text-align: center; }
+  canvas { image-rendering: pixelated; background: #3b3150; display: block; }
+  small { opacity: .7; }
+</style></head><body>
+<h1>Sprites dessinés par le code (couleur | normal map | 4 frames d'attente), échelle x6</h1>
+<div id="out"></div>
+<script type="module">
+import { makeActorSheet } from './js/actors.js';
+const list = [['guerrier'], ['archere'], ['mage'], ['soigneuse'], ['bourbe', 'g'], ['bourbe', 'v'], ['sanglier']];
+const S = +(new URLSearchParams(location.search).get('s') || 6);
+const only = new URLSearchParams(location.search).get('only');
+const out = document.getElementById('out');
+for (const [k, v] of list) {
+  if (only && only !== k) continue;
+  const sh = makeActorSheet(k, v);
+  const row = document.createElement('div'); row.className = 'row';
+  for (const [src, label] of [[sh.albedo, 'couleur'], [sh.normal, 'normales']]) {
+    const c = document.createElement('canvas'); c.width = src.width * S; c.height = src.height * S;
+    const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(src, 0, 0, c.width, c.height);
+    const d = document.createElement('div'); d.className = 'cell'; d.append(c); d.insertAdjacentHTML('beforeend', `<small>${k}${v ? ' ' + v : ''} : ${label}</small>`);
+    row.append(d);
+    if (only) break;
+  }
+  out.append(row);
+}
+</script></body></html>

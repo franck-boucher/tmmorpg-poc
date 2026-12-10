@@ -1,0 +1,35 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Planches de sprites (cuites depuis les modèles 3D)</title>
+<style>html,body{margin:0;background:#2a2d36;color:#e8dcc4;font:600 12px ui-monospace,Menlo,monospace} canvas{image-rendering:pixelated;display:block} .l{padding:6px 10px 2px;color:#c9a35c;letter-spacing:.1em;text-transform:uppercase} #gl{position:absolute;left:-9999px}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head><body><div id="out"></div><script type="module">
+// Planches de sprites : les 6 personnages sous 8 directions (?vue=fixe), ou le cycle de marche de l'Oublié
+// obtenu par rig automatique (?vue=marche) : 8 images x 8 directions, sans aucune retouche à la main.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { chargerPersos } from './js/persos.js';
+import { cuireSprites } from './js/sprites.js';
+import { tenirEveille } from './js/modeles.js';
+const finVeille = tenirEveille();
+const Q = new URLSearchParams(location.search), vue = Q.get('vue') || 'fixe', Z = +(Q.get('zoom') || 2);
+const renderer = new THREE.WebGLRenderer({ antialias: false }); renderer.domElement.id = 'gl'; document.body.append(renderer.domElement);
+const ppu = 40, pitch = THREE.MathUtils.degToRad(22), yaw = THREE.MathUtils.degToRad(-14);
+const cam = new THREE.PerspectiveCamera(18, 1, 1, 100); cam.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
+const Lvue = new THREE.Vector3(-0.55, 0.72, 0.42).normalize().transformDirection(cam.matrixWorldInverse);
+const out = document.getElementById('out');
+const montrer = (titre, c, fond = '#3a3f4a') => { const l = document.createElement('div'); l.className = 'l'; l.textContent = titre; const k = document.createElement('canvas'); k.width = c.width * Z; k.height = c.height * Z; const x = k.getContext('2d'); x.fillStyle = fond; x.fillRect(0, 0, k.width, k.height); x.imageSmoothingEnabled = false; x.drawImage(c, 0, 0, k.width, k.height); out.append(l, k); };
+if (vue === 'fixe') {
+  const persos = await chargerPersos(Q.get('chibi') !== '0');
+  const CW = 84, CH = 120, tout = document.createElement('canvas'); tout.width = CW * 8; tout.height = CH * 6; const tx = tout.getContext('2d'); let i = 0;
+  for (const [id, p] of Object.entries(persos)) { const s = cuireSprites(renderer, p.geo, p.map, { ppu, pitch, cellW: CW, cellH: CH, pivotY: 16, Lview: Lvue, emissif: p.fiche.emissif, gain: p.fiche.gain ?? 1, ss: 4 }); tx.drawImage(s.couleur, 0, CH * i++); }
+  montrer('6 personnages x 8 directions · cellule 84 x 120 px · cuits depuis les modèles 3D générés', tout);
+} else {
+  const g = await new Promise((ok, ko) => new GLTFLoader().load('assets/glb/oublie-marche.glb', ok, undefined, ko));
+  const racine = g.scene; let sk = null; racine.traverse(o => { if (o.isSkinnedMesh) sk = o; });
+  const box = new THREE.Box3().setFromObject(racine), h = box.max.y - box.min.y; racine.scale.multiplyScalar(1.68 / h); racine.position.y = -box.min.y * 1.68 / h;
+  const mixer = new THREE.AnimationMixer(racine), clip = g.animations[0]; mixer.clipAction(clip).play();
+  const N = 8, CW = 84, CH = 110;
+  const s = cuireSprites(renderer, null, sk.material.map, { objet: racine, ppu, pitch, cellW: CW, cellH: CH, pivotY: 16, Lview: Lvue, gain: 0.95, ss: 4, images: N, pose: (o, im) => { mixer.setTime(clip.duration * im / N); racine.updateMatrixWorld(true); } });
+  montrer(`Oublié · marche par rig automatique · ${N} images (lignes) x 8 directions (colonnes) · durée du cycle ${clip.duration.toFixed(2)} s · ${g.animations.length} animation(s), ${sk.skeleton.bones.length} os`, s.couleur);
+}
+finVeille(); console.log('planche prete');
+</script></body></html>

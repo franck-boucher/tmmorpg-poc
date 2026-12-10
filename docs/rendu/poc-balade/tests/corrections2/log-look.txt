@@ -1,0 +1,6 @@
+look-final-ouv           R/B 1.27  luma 114 écart 61  p2 17 p25 61 p50 106 p75 168 p98 224  sat 0.31  clairs R/B 1.07  sombres R/B 1.63
+look-final-place         R/B 1.35  luma 103 écart 59  p2 13 p25 51 p50 97 p75 153 p98 211  sat 0.32  clairs R/B 1.28  sombres R/B 1.37
+look-final-nord          R/B 1.07  luma 147 écart 65  p2 14 p25 91 p50 170 p75 204 p98 222  sat 0.24  clairs R/B 0.95  sombres R/B 1.38
+look-final-soleil        R/B 1.14  luma 126 écart 83  p2 6 p25 41 p50 133 p75 209 p98 236  sat 0.22  clairs R/B 1.04  sombres R/B 1.28
+look-final-porte         R/B 1.82  luma 64 écart 55  p2 6 p25 19 p50 48 p75 92 p98 209  sat 0.45  clairs R/B 1.59  sombres R/B 1.57
+

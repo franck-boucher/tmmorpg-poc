@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Nettoyage par le code d'un sprite généré par IA</title>
+<style>
+  body { margin: 0; padding: 18px; background: #241c2e; color: #eadfca; font: 13px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 15px; margin: 0 0 10px; font-weight: 600; }
+  .row { display: flex; gap: 22px; align-items: flex-end; }
+  .cell { text-align: center; }
+  canvas { image-rendering: pixelated; display: block; background: #3b3150; }
+  small { opacity: .75; display: block; margin-top: 4px; }
+  pre { display: none; }
+</style></head><body>
+<h1 id="title">Nettoyage par le code</h1>
+<div class="row" id="row"></div>
+<pre id="out"></pre>
+<script type="module">
+// Pipeline « IA puis code » : l'image générée n'est qu'une matière première. Le code impose la forme :
+// 1) fond retiré par remplissage depuis les bords ; 2) détection de la taille réelle du pixel (les modèles
+// d'image ne respectent pas la grille) ; 3) ré-échantillonnage 1 case = 1 pixel, couleur dominante ;
+// 4) palette VERROUILLÉE = les couleurs déjà utilisées par l'art du jeu ; 5) pixels orphelins supprimés ;
+// 6) contour sélectif identique à celui du peintre de code.
+import { makeActorSheet, ACTOR_KINDS } from '../../hd2d-poc/js/actors.js';
+import { INK } from '../../hd2d-poc/js/painter.js';
+const Q = new URLSearchParams(location.search);
+const src = Q.get('src'), label = Q.get('label') || src, targetH = +(Q.get('h') || 0), S = +(Q.get('s') || 8);
+
+// palette du jeu : toutes les couleurs des sprites dessinés par le code
+const pal = new Map();
+for (const k of ACTOR_KINDS) for (const v of [undefined, 'v']) {
+  const sh = makeActorSheet(k, v), d = sh.albedo.getContext('2d').getImageData(0, 0, sh.albedo.width, sh.albedo.height).data;
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 0) pal.set((d[i] << 16) | (d[i + 1] << 8) | d[i + 2], [d[i], d[i + 1], d[i + 2]]);
+}
+const PAL = [...pal.values()];
+const lin = c => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+const lab = ([r, g, b]) => { r = lin(r); g = lin(g); b = lin(b); let x = (r * .4124 + g * .3576 + b * .1805) / .9505, y = r * .2126 + g * .7152 + b * .0722, z = (r * .0193 + g * .1192 + b * .9505) / 1.089; const f = t => t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; x = f(x); y = f(y); z = f(z); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
+const PAL_LAB = PAL.map(lab);
+const NC = new Map();
+const nearest = c => { const key = (c[0] >> 2) << 12 | (c[1] >> 2) << 6 | (c[2] >> 2); if (NC.has(key)) return NC.get(key); const L = lab(c); let b = 0, bd = 1e9; PAL_LAB.forEach((p, i) => { const d = (p[0] - L[0]) ** 2 + (p[1] - L[1]) ** 2 + (p[2] - L[2]) ** 2; if (d < bd) { bd = d; b = i; } }); NC.set(key, PAL[b]); return PAL[b]; };
+
+const img = new Image(); img.src = src; await img.decode();
+const W = img.width, H = img.height;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0);
+const D = cx.getImageData(0, 0, W, H).data;
+const at = (x, y) => [D[(y * W + x) * 4], D[(y * W + x) * 4 + 1], D[(y * W + x) * 4 + 2]];
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+// 1) fond : couleur la plus fréquente sur les bords, remplissage par diffusion
+const counts = new Map();
+for (let x = 0; x < W; x++) for (const y of [0, H - 1]) { const c = at(x, y), k = (c[0] >> 3) << 10 | (c[1] >> 3) << 5 | (c[2] >> 3); counts.set(k, (counts.get(k) || 0) + 1); }
+const bk = [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0];
+const bg = [(bk >> 10 & 31) * 8 + 4, (bk >> 5 & 31) * 8 + 4, (bk & 31) * 8 + 4];
+const fg = new Uint8Array(W * H).fill(1), stack = [];
+for (let x = 0; x < W; x++) stack.push([x, 0], [x, H - 1]); for (let y = 0; y < H; y++) stack.push([0, y], [W - 1, y]);
+while (stack.length) { const [x, y] = stack.pop(); if (x < 0 || y < 0 || x >= W || y >= H) continue; const i = y * W + x; if (!fg[i]) continue; if (dist(at(x, y), bg) > 34) continue; fg[i] = 0; stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); }
+let x0 = W, y0 = H, x1 = 0, y1 = 0;
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (fg[y * W + x]) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+
+// 2) taille du pixel : profil des contours, on cherche le pas (et le décalage) qui tombe le mieux sur les arêtes
+const E = new Float32Array(W);
+for (let y = y0; y <= y1; y++) for (let x = Math.max(1, x0); x <= x1; x++) E[x] += dist(at(x, y), at(x - 1, y)) > 30 ? 1 : 0;
+let best = { s: 8, o: 0, sc: -1 };
+for (let s = 3; s <= 40; s += 0.125) for (let o = 0; o < s; o += 0.5) {
+  let on = 0, n = 0; for (let k = 0; ; k++) { const x = Math.round(x0 + o + k * s); if (x > x1) break; on += E[x] + (E[x - 1] || 0) * 0.5 + (E[x + 1] || 0) * 0.5; n++; }
+  const sc = on / Math.max(1, n) * Math.pow(s, 0.35);
+  if (sc > best.sc) best = { s, o, sc };
+}
+let cell = targetH ? (y1 - y0 + 1) / targetH : best.s;
+const gw = Math.round((x1 - x0 + 1) / cell), gh = Math.round((y1 - y0 + 1) / cell);
+
+// 3-4) une case = un pixel : couleur dominante au centre de la case, puis palette du jeu
+const out = new Array(gw * gh).fill(null);
+for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+  const m = new Map(); let a = 0, t = 0;
+  for (let v = 0.25; v <= 0.75; v += 0.125) for (let u = 0.25; u <= 0.75; u += 0.125) {
+    const x = Math.floor(x0 + (i + u) * cell), y = Math.floor(y0 + (j + v) * cell); if (x > x1 || y > y1) continue; t++;
+    if (!fg[y * W + x]) continue; a++;
+    const c = nearest(at(x, y)), k = c.join(); m.set(k, [(m.get(k)?.[0] || 0) + 1, c]);
+  }
+  if (a > t * 0.5) out[j * gw + i] = [...m.values()].sort((p, q) => q[0] - p[0])[0][1];
+}
+// 5) orphelins : un pixel entouré d'une autre couleur prend la couleur majoritaire des voisins
+const o2 = out.slice();
+for (let j = 1; j < gh - 1; j++) for (let i = 1; i < gw - 1; i++) {
+  const c = out[j * gw + i]; if (!c) continue; const nb = [out[j * gw + i - 1], out[j * gw + i + 1], out[(j - 1) * gw + i], out[(j + 1) * gw + i]];
+  if (nb.every(n => n && n.join() !== c.join())) { const m = new Map(); nb.forEach(n => m.set(n.join(), [(m.get(n.join())?.[0] || 0) + 1, n])); o2[j * gw + i] = [...m.values()].sort((p, q) => q[0] - p[0])[0][1]; }
+}
+// 6) contour sélectif (même règle que le peintre de code)
+const pad = 1, GW = gw + 2 * pad, GH = gh + 2 * pad, fin = new Array(GW * GH).fill(null);
+for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) fin[(j + pad) * GW + i + pad] = o2[j * gw + i];
+const ol = [];
+for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+  if (fin[j * GW + i]) continue; let nb = null;
+  for (const [a, b] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const c = fin[(j + b) * GW + i + a]; if (i + a >= 0 && i + a < GW && j + b >= 0 && j + b < GH && c) { nb = c; break; } }
+  if (nb) ol.push([j * GW + i, [0, 1, 2].map(k => Math.round(nb[k] * 0.45 * 0.5 + INK[k] * 0.775))]);
+}
+for (const [i, c] of ol) fin[i] = c;
+
+// affichage : source | sprite nettoyé (x1 et xS) | comparaison avec le sprite 100 % code
+const row = document.getElementById('row');
+const add = (canvas, txt) => { const d = document.createElement('div'); d.className = 'cell'; d.append(canvas); d.insertAdjacentHTML('beforeend', `<small>${txt}</small>`); row.append(d); };
+const srcView = document.createElement('canvas'); const sc = 320 / H; srcView.width = Math.round(W * sc); srcView.height = 320; srcView.getContext('2d').drawImage(img, 0, 0, srcView.width, 320);
+add(srcView, `${label} : image générée (${W}x${H})`);
+const c1 = document.createElement('canvas'); c1.width = GW; c1.height = GH; const x1c = c1.getContext('2d'), id = x1c.createImageData(GW, GH);
+fin.forEach((c, i) => { if (c) { id.data[i * 4] = c[0]; id.data[i * 4 + 1] = c[1]; id.data[i * 4 + 2] = c[2]; id.data[i * 4 + 3] = 255; } }); x1c.putImageData(id, 0, 0);
+const big = document.createElement('canvas'); const k = Math.max(1, Math.floor(320 / GH)); big.width = GW * k; big.height = GH * k; const bx = big.getContext('2d'); bx.imageSmoothingEnabled = false; bx.drawImage(c1, 0, 0, big.width, big.height);
+add(big, `nettoyé par le code : ${GW}x${GH} px, palette du jeu (${PAL.length} couleurs), pas détecté ${cell.toFixed(2)}`);
+const ref = makeActorSheet('guerrier'); const rc = document.createElement('canvas'); const kr = Math.floor(320 / ref.h); rc.width = ref.w * kr; rc.height = ref.h * kr; const rx = rc.getContext('2d'); rx.imageSmoothingEnabled = false; rx.drawImage(ref.albedo, 0, 0, ref.w, ref.h, 0, 0, rc.width, rc.height);
+add(rc, `référence : sprite 100 % code (${ref.w}x${ref.h})`);
+document.getElementById('title').textContent = `Nettoyage par le code : ${label}`;
+document.getElementById('out').textContent = JSON.stringify({ png: c1.toDataURL('image/png'), grid: [GW, GH], cell, palette: PAL.length });
+</script></body></html>

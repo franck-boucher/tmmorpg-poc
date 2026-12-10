@@ -1,0 +1,18 @@
+marche W place (départ+arrêt): 187 img, dt moy 16.66 max 18.80 | à-coups écran >0.6px/img²: 0 (max 0.43) | changements de direction: 4 [S>SO>O>NO>N] | sauts de taille >3%: 0 (max 0.21%) | dist cam 18.50..18.50 | levée max 0°
+marche D: 188 img, dt moy 16.60 max 18.80 | à-coups écran >0.6px/img²: 1 (max 1.98) | changements de direction: 2 [N>NE>E] | sauts de taille >3%: 0 (max 0.00%) | dist cam 18.50..18.50 | levée max 0°
+diagonale S+A: 187 img, dt moy 16.63 max 18.60 | à-coups écran >0.6px/img²: 1 (max 1.47) | changements de direction: 3 [E>SE>S>SO] | sauts de taille >3%: 0 (max 0.08%) | dist cam 18.50..18.50 | levée max 0°
+course W: 121 img, dt moy 16.66 max 18.60 | à-coups écran >0.6px/img²: 1 (max 1.02) | changements de direction: 3 [SO>O>NO>N] | sauts de taille >3%: 0 (max 0.76%) | dist cam 18.50..18.50 | levée max 0°
+tour de caméra 360° à l'arrêt: 380 img, dt moy 16.64 max 18.60 | à-coups écran >0.6px/img²: 7 (max 9.39) | changements de direction: 8 [N>NE>E>SE>S>SO>O>NO>N] | sauts de taille >3%: 11 (max 7.70%) | dist cam 10.61..18.50 | levée max 11°
+   lacet parcouru 359.9 °
+tour 360° en marchant (W): 380 img, dt moy 16.65 max 18.70 | à-coups écran >0.6px/img²: 156 (max 13.36) | changements de direction: 0 [N] | sauts de taille >3%: 15 (max 14.21%) | dist cam 8.64..18.50 | levée max 11°
+demi-tour W puis S: 91 img, dt moy 16.66 max 18.10 | à-coups écran >0.6px/img²: 1 (max 1.37) | changements de direction: 4 [N>NE>E>SE>S] | sauts de taille >3%: 0 (max 0.39%) | dist cam 18.50..18.50 | levée max 0°
+tangage vers le haut (plongée): 146 img, dt moy 16.64 max 18.10 | à-coups écran >0.6px/img²: 30 (max 4.06) | changements de direction: 0 [S] | sauts de taille >3%: 0 (max 0.76%) | dist cam 18.50..18.50 | levée max 0°
+   tangage final 55.0
+tangage vers le bas (rasant): 223 img, dt moy 16.63 max 18.50 | à-coups écran >0.6px/img²: 32 (max 4.10) | changements de direction: 0 [S] | sauts de taille >3%: 0 (max 0.76%) | dist cam 18.50..18.50 | levée max 0°
+   tangage final 1.0
+zoom avant jusqu'à la borne: 273 img, dt moy 16.67 max 18.70 | à-coups écran >0.6px/img²: 24 (max 3.19) | changements de direction: 0 [S] | sauts de taille >3%: 15 (max 17.24%) | dist cam 3.50..18.50 | levée max 0°
+   zoom 3.50 dist 3.50 echelle 9.47 affiché 9.00
+zoom arrière jusqu'à la borne: 451 img, dt moy 16.64 max 18.40 | à-coups écran >0.6px/img²: 47 (max 4.90) | changements de direction: 0 [S] | sauts de taille >3%: 20 (max 14.15%) | dist cam 3.50..30.50 | levée max 15°
+   zoom 32.00 dist 30.50 echelle 1.11 affiché 1.06 tangage+levée 23.9
+   un cran (deltaY 100) : zoom x 0.896
+console propre

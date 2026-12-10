@@ -1,0 +1,53 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Gardien, 8 directions (méthode 1 : tout en image IA)</title>
+<style>
+html,body{margin:0;background:#2b2e34;color:#e6dcc4;font:13px/1.35 Georgia,serif;overflow:hidden}
+#haut{display:flex;gap:16px;padding:10px 14px 0}
+canvas{image-rendering:pixelated;display:block}
+#x4{background:#464a52}#x1{background:#464a52}
+#cote{width:440px}h1{font-size:17px;margin:0 0 6px;font-weight:normal;letter-spacing:.03em}
+p{margin:4px 0;color:#bdb49f}button{font:inherit;background:#3a3d44;color:#e6dcc4;border:1px solid #6b6553;padding:3px 9px;margin:0 4px 6px 0;cursor:pointer}
+button.on{background:#6b5a2c}#decor{margin:8px 14px 0}
+</style>
+<div id="haut"><canvas id="x4" width="1088" height="544"></canvas>
+<div id="cote"><h1>Le Gardien dans 8 directions</h1>
+<p>À gauche : taille x4 sur fond neutre. Ci-dessous : taille réelle (x1). En bas : sur un morceau du décor de la finale, en x2 (la taille du jeu), en déplacement.</p>
+<div><button id="bM" class="on">marche</button><button id="bA">attente</button><button id="bP">pause</button><button id="bV">vitesse x0,5</button></div>
+<canvas id="x1" width="272" height="136"></canvas>
+<p id="info"></p>
+<p>Aucun miroir : les 8 directions sont dessinées, l'épée reste dans la main droite et le bouclier au bras gauche.</p></div></div>
+<canvas id="decor" width="1572" height="300"></canvas>
+<script type="module">
+const Q = new URLSearchParams(location.search);
+const m = await (await fetch('sprites/gardien.json')).json();
+const img = new Image(); img.src = 'sprites/' + m.image; await img.decode();
+const dec = new Image(); dec.src = 'assets/decor.jpg'; await dec.decode();
+const CW = m.celluleL, CH = m.celluleH, DIRS = Object.keys(m.directions);
+let anim = Q.get('anim') || 'marche', pause = false, vit = 1, t = 0, dernier = performance.now();
+const fige = Q.has('fige') ? +Q.get('fige') : null;
+const col = (d, tt) => { const l = m.directions[d][anim], T = m.animations[anim].dureeMs; return l[fige !== null ? fige % l.length : Math.floor((tt % T) / T * l.length)]; };
+const ctx = id => { const c = document.getElementById(id).getContext('2d'); c.imageSmoothingEnabled = false; return c; };
+const c4 = ctx('x4'), c1 = ctx('x1'), cd = ctx('decor');
+const pose = (c, d, x, y, z, tt) => c.drawImage(img, col(d, tt) * CW, m.directions[d].ligne * CH, CW, CH, x, y, CW * z, CH * z);
+// sur le décor : chaque personnage avance dans sa direction, à la vitesse qui correspond à son cycle de marche
+const V = { S: [0, 1], SO: [-1, 1], O: [-1, 0], NO: [-1, -1], N: [0, -1], NE: [1, -1], E: [1, 0], SE: [1, 1] }, APLAT = 0.5;
+function dessine() {
+  c4.clearRect(0, 0, 1088, 544); c1.clearRect(0, 0, 272, 136);
+  DIRS.forEach((d, i) => { const x = i % 4, y = i >> 2; pose(c4, d, x * 272, y * 272, 4, t); pose(c1, d, x * 68, y * 68, 1, t);
+    c4.fillStyle = '#e6dcc4'; c4.font = '15px Georgia'; c4.fillText(d, x * 272 + 8, y * 272 + 20); });
+  cd.drawImage(dec, 0, 0, dec.width, dec.height, 0, 0, 1572, 1572 * dec.height / dec.width);
+  const T = m.animations.marche.dureeMs, av = m.animations.marche.avancePxParCycle * 2, tour = 2 * T;
+  DIRS.map((d, i) => { const k = anim === 'marche' ? ((t % tour) / tour - 0.5) * 2 * av : 0, [vx, vy] = V[d], n = Math.hypot(vx, vy);
+    return [d, Math.round(110 + i * 192 + vx / n * k), Math.round(215 + vy / n * k * APLAT)]; })
+    .sort((a, b) => a[2] - b[2]).forEach(([d, x, y]) => { cd.fillStyle = 'rgba(10,10,20,.35)'; cd.beginPath(); cd.ellipse(x, y, 26, 8, 0, 0, 7); cd.fill();
+      pose(cd, d, x - m.ancrage.x * 2, y - m.ancrage.y * 2, 2, t); });
+  document.getElementById('info').textContent = `Atlas ${img.width} x ${img.height} px, cellule ${CW} x ${CH}, personnage ${m.hauteurPx} px de haut, ${m.couleurs} couleurs. Marche : ${m.animations.marche.dureeMs} ms par cycle, ${m.animations.marche.avancePxParCycle} px par cycle.`;
+}
+function boucle(n) { if (!pause) t += (n - dernier) * vit; dernier = n; dessine(); requestAnimationFrame(boucle); }
+if (Q.has('t')) { t = +Q.get('t'); dessine(); } else requestAnimationFrame(boucle);
+const $ = id => document.getElementById(id);
+$('bM').onclick = () => { anim = 'marche'; $('bM').className = 'on'; $('bA').className = ''; };
+$('bA').onclick = () => { anim = 'attente'; $('bA').className = 'on'; $('bM').className = ''; };
+$('bP').onclick = () => { pause = !pause; $('bP').className = pause ? 'on' : ''; };
+$('bV').onclick = () => { vit = vit === 1 ? 0.5 : 1; $('bV').className = vit < 1 ? 'on' : ''; };
+if (anim === 'attente') $('bA').onclick();
+</script></html>

@@ -1,0 +1,18 @@
+{
+  "nom": "gardien",
+  "atlas": "gardien.png",
+  "normales": "gardien_n.png",
+  "emissif": "gardien_e.png",
+  "cellule": [80, 67],
+  "colonnes": 6,
+  "lignes": 3,
+  "ancrage": [40, 1],
+  "hauteurPx": 63,
+  "hauteurM": 1.7,
+  "directions": ["S", "SE", "E", "NE", "N", "NO", "O", "SO"],
+  "animations": {
+    "attente": { "n": 4, "ips": 5, "lignes": { "SO": 0 } },
+    "marche": { "n": 6, "ips": 8, "pasParMetre": 1.9, "lignes": { "SO": 1 } }
+  },
+  "note": "Une seule direction pour l'instant (trois quarts face). Les directions absentes sont remplacées par la plus proche, en miroir si besoin. Quand les 8 directions arrivent : une ligne d'atlas par direction dans \"lignes\", par exemple { \"S\": 0, \"SO\": 1, \"O\": 2, \"NO\": 3, \"N\": 4 } (les trois autres se font en miroir) ou les 8."
+}

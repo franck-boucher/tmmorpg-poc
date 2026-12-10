@@ -1,0 +1,18 @@
+import { ouvrir, page, pause, etat, shot, f } from './lib.mjs';
+const b = await ouvrir(), err = [];
+const vue = async (nom, q, extra = '') => { const p = await page(b, 'defaut=1&t=12&' + q + extra, err); await pause(900);
+  await p.evaluate(() => { const C = [...document.querySelectorAll('.lil-gui .controller')], g = n => C.find(e => e.querySelector('.name')?.textContent === n).querySelector('input'); g('compteur').click(); g('aide des touches (H)').click(); document.querySelector('.lil-gui.root').style.display = 'none'; });
+  await pause(500); await shot(p, `08-${nom}.png`); await p.close(); };
+await vue('nord', 'x=0&z=3');
+await vue('cible-vigne', 'x=-5&z=17&lacet=-40&tangage=2&zoom=26');
+await vue('cible-vigne-proche', 'x=-3&z=13&lacet=-35&tangage=3&zoom=13');
+await vue('soleil', 'x=0&z=5&lacet=111&tangage=8&zoom=20');
+await vue('soleil-sansdore', 'x=0&z=5&lacet=111&tangage=8&zoom=20', '&teinte.dore=0&teinte.forceLumieres=0&teinte.temperature=0');
+await vue('nord-contraste055', 'x=0&z=3', '&image.contraste=0.55');
+await vue('nord-contraste11', 'x=0&z=3', '&image.contraste=1.1');
+await vue('nord-dore0', 'x=0&z=3', '&teinte.dore=0');
+await vue('nord-dore06', 'x=0&z=3', '&teinte.dore=0.6');
+await vue('esplanade', 'x=4&z=-18&lacet=200&tangage=6&zoom=18');
+await vue('perso-pres', 'x=0&z=3&zoom=6&tangage=12');
+await vue('bas', 'x=0&z=3', '&preset=bas'); await vue('moyen', 'x=0&z=3', '&preset=moyen');
+await b.close(); console.log(err.join('\n') || 'console propre');

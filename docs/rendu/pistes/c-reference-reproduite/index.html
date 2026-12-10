@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piste C : référence IA reproduite par le code</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #9aa3ae; }
+  #view, #view canvas { display: block; width: 100vw !important; height: 100vh !important; }
+  #hud { position: fixed; inset: 0; pointer-events: none; font: 600 13px/1.25 Georgia, "Times New Roman", serif; color: #ece3cf; }
+  .panel { position: absolute; background: linear-gradient(rgba(24, 26, 34, .86), rgba(18, 19, 26, .9)); border: 1px solid #8f7a52; box-shadow: 0 0 0 1px #14151b, 0 6px 18px rgba(0, 0, 0, .35); border-radius: 2px; }
+  #tour { left: 50%; top: 16px; transform: translateX(-50%); padding: 7px 14px 8px; display: flex; align-items: center; gap: 14px; }
+  #tour .t { font-size: 11px; color: #c2a66c; text-transform: uppercase; letter-spacing: .16em; }
+  #tour .h { font-size: 15px; }
+  #ordre { display: flex; gap: 4px; }
+  .pt { width: 36px; height: 36px; overflow: hidden; border: 1px solid #4f5564; background: #2b3040; }
+  .pt canvas { width: 36px; height: 36px; image-rendering: pixelated; display: block; }
+  .pt.en { border-color: #7c4a48; background: #3a2a30; }
+  .pt.on { border-color: #ffd070; box-shadow: 0 0 8px rgba(255, 200, 90, .55); }
+  #sorts { left: 50%; transform: translateX(-50%); bottom: 18px; padding: 7px; display: flex; gap: 6px; align-items: center; }
+  .sp { width: 44px; height: 44px; border: 1px solid #4f5564; background: #262a37; display: grid; place-items: center; position: relative; }
+  .sp svg { width: 26px; height: 26px; stroke: #d8ccb0; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .sp.sel { border-color: #ffd070; box-shadow: 0 0 10px rgba(255, 200, 90, .5); background: #343445; }
+  .sp small { position: absolute; right: 3px; bottom: 1px; font: 600 10px ui-monospace, Menlo, monospace; color: #9fc4ec; }
+  .sp.off { opacity: .4; }
+  #pa { padding: 0 8px 0 10px; font-size: 12px; color: #9fc4ec; letter-spacing: .08em; }
+  #fps { position: absolute; right: 14px; top: 12px; font: 11px ui-monospace, Menlo, monospace; color: rgba(236, 227, 207, .7); }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="hud">
+  <div id="tour" class="panel"><div><div class="t">Tour 2 · ton équipe</div><div class="h">Le gardien avance</div></div><div id="ordre"></div></div>
+  <div id="sorts" class="panel">
+    <div class="sp sel"><svg viewBox="0 0 24 24"><path d="M5 19 17 7M14 4l6 6M4 20l3-1-2-2z"/></svg><small>3</small></div>
+    <div class="sp"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/></svg><small>2</small></div>
+    <div class="sp"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 7l5 5-5 5M20 5v14"/></svg><small>2</small></div>
+    <div class="sp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 5v14M5 12h14"/></svg><small>1</small></div>
+    <div class="sp off"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-5 1 2 2 2 3 2 0-3-1-4 0-7z"/></svg><small>4</small></div>
+    <div id="pa">PA 4 / 6</div>
+  </div>
+  <div id="fps"></div>
+</div>
+<script type="module" src="./js/scene.js"></script>
+</body>
+</html>

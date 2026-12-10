@@ -1,0 +1,134 @@
+{
+ "nom": "gardien_a",
+ "image": "gardien_a.png",
+ "normales": "gardien_a_n.png",
+ "lumiere": "gardien_a_e.png",
+ "dureeImageMs": {
+  "attente": 250,
+  "marche": 133
+ },
+ "celluleL": 74,
+ "celluleH": 74,
+ "ancre": {
+  "x": 37,
+  "y": 67
+ },
+ "hauteurPx": 63,
+ "pxParMetre": 34.9,
+ "plongeeCamera": 20,
+ "couleurs": 30,
+ "directions": [
+  "S",
+  "SO",
+  "O",
+  "NO",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "note_directions": "S = le personnage vient vers la caméra, N = il s'éloigne, O = il va vers la gauche de l'écran. 8 directions rendues, aucun miroir.",
+ "anims": {
+  "attente": {
+   "n": 4,
+   "ips": 4,
+   "boucle": true,
+   "dureeS": 1.0
+  },
+  "marche": {
+   "n": 8,
+   "ips": 7.5,
+   "boucle": true,
+   "dureeS": 1.067,
+   "fouleeM": 1.331,
+   "vitesseMS": 1.248,
+   "note": "avancer de fouleeM mètres par cycle (vitesseMS) pour que les pieds ne glissent pas"
+  }
+ },
+ "lignes": {
+  "attente_S": 0,
+  "marche_S": 1,
+  "attente_SO": 2,
+  "marche_SO": 3,
+  "attente_O": 4,
+  "marche_O": 5,
+  "attente_NO": 6,
+  "marche_NO": 7,
+  "attente_N": 8,
+  "marche_N": 9,
+  "attente_NE": 10,
+  "marche_NE": 11,
+  "attente_E": 12,
+  "marche_E": 13,
+  "attente_SE": 14,
+  "marche_SE": 15
+ },
+ "secondesFabrique": 5.12,
+ "methode": "a : rendu 3D réduit et nettoyé",
+ "mesures": {
+  "attente_S": {
+   "couleurs_communes": 62.9,
+   "variation_surface": 0.9
+  },
+  "marche_S": {
+   "couleurs_communes": 60.2,
+   "variation_surface": 2.2
+  },
+  "attente_SO": {
+   "couleurs_communes": 56.7,
+   "variation_surface": 0.8
+  },
+  "marche_SO": {
+   "couleurs_communes": 57.5,
+   "variation_surface": 5.0
+  },
+  "attente_O": {
+   "couleurs_communes": 62.2,
+   "variation_surface": 0.7
+  },
+  "marche_O": {
+   "couleurs_communes": 65.6,
+   "variation_surface": 7.8
+  },
+  "attente_NO": {
+   "couleurs_communes": 67.4,
+   "variation_surface": 0.9
+  },
+  "marche_NO": {
+   "couleurs_communes": 64.7,
+   "variation_surface": 5.7
+  },
+  "attente_N": {
+   "couleurs_communes": 58.7,
+   "variation_surface": 0.9
+  },
+  "marche_N": {
+   "couleurs_communes": 61.9,
+   "variation_surface": 1.3
+  },
+  "attente_NE": {
+   "couleurs_communes": 63.0,
+   "variation_surface": 0.9
+  },
+  "marche_NE": {
+   "couleurs_communes": 64.3,
+   "variation_surface": 4.5
+  },
+  "attente_E": {
+   "couleurs_communes": 69.7,
+   "variation_surface": 0.7
+  },
+  "marche_E": {
+   "couleurs_communes": 69.7,
+   "variation_surface": 6.7
+  },
+  "attente_SE": {
+   "couleurs_communes": 66.8,
+   "variation_surface": 0.7
+  },
+  "marche_SE": {
+   "couleurs_communes": 64.8,
+   "variation_surface": 2.8
+  }
+ }
+}

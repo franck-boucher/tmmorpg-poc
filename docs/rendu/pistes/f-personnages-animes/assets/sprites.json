@@ -1,0 +1,285 @@
+{
+ "persos": {
+  "gardien": {
+   "nom": "gardien",
+   "celluleL": 136,
+   "celluleH": 107,
+   "hauteurPx": 96,
+   "couleurs": 30,
+   "anims": {
+    "attente_video": {
+     "ligne": 0,
+     "n": 8,
+     "ips": 6,
+     "boucle": true,
+     "methode": "1 vidéo",
+     "secondesCode": 0.2,
+     "note": "",
+     "couleurs_communes": 87.1,
+     "pire_image": 86.4,
+     "variation_surface": 0.1
+    },
+    "attaque_video": {
+     "ligne": 1,
+     "n": 11,
+     "ips": 11,
+     "boucle": true,
+     "methode": "1 vidéo",
+     "secondesCode": 0.29,
+     "note": "",
+     "couleurs_communes": 83.9,
+     "pire_image": 76.8,
+     "variation_surface": 9.0
+    },
+    "attente_planche": {
+     "ligne": 2,
+     "n": 4,
+     "ips": 5,
+     "boucle": true,
+     "methode": "2 planche",
+     "secondesCode": 0.05,
+     "note": "",
+     "couleurs_communes": 92.5,
+     "pire_image": 91.8,
+     "variation_surface": 1.1
+    },
+    "marche_planche": {
+     "ligne": 3,
+     "n": 4,
+     "ips": 7,
+     "boucle": true,
+     "methode": "2 planche",
+     "secondesCode": 0.05,
+     "note": "",
+     "couleurs_communes": 91.7,
+     "pire_image": 90.5,
+     "variation_surface": 0.9
+    },
+    "attaque_planche": {
+     "ligne": 4,
+     "n": 6,
+     "ips": 7,
+     "boucle": true,
+     "methode": "2 planche",
+     "secondesCode": 0.05,
+     "note": "",
+     "couleurs_communes": 91.5,
+     "pire_image": 89.4,
+     "variation_surface": 3.6
+    },
+    "marche_poses": {
+     "ligne": 5,
+     "n": 6,
+     "ips": 8,
+     "boucle": true,
+     "methode": "2 planche",
+     "secondesCode": 0.07,
+     "note": "poses décrites une à une",
+     "couleurs_communes": 88.2,
+     "pire_image": 86.6,
+     "variation_surface": 9.0
+    },
+    "attente_os": {
+     "ligne": 6,
+     "n": 6,
+     "ips": 5,
+     "boucle": true,
+     "methode": "3 os",
+     "secondesCode": 0.0,
+     "note": "",
+     "couleurs_communes": 93.1,
+     "pire_image": 92.7,
+     "variation_surface": 0.7
+    }
+   }
+  },
+  "oublie": {
+   "nom": "oublie",
+   "celluleL": 126,
+   "celluleH": 90,
+   "hauteurPx": 82,
+   "couleurs": 24,
+   "anims": {
+    "marche_video": {
+     "ligne": 0,
+     "n": 8,
+     "ips": 9,
+     "boucle": true,
+     "methode": "1 vidéo",
+     "secondesCode": 0.16,
+     "note": "cycle détecté par le code entre les images 50 et 89",
+     "couleurs_communes": 86.1,
+     "pire_image": 82.7,
+     "variation_surface": 4.4
+    },
+    "attente_planche": {
+     "ligne": 1,
+     "n": 4,
+     "ips": 5,
+     "boucle": true,
+     "methode": "2 planche",
+     "secondesCode": 0.03,
+     "note": "",
+     "couleurs_communes": 91.1,
+     "pire_image": 90.4,
+     "variation_surface": 2.3
+    },
+    "marche_planche": {
+     "ligne": 2,
+     "n": 4,
+     "ips": 6,
+     "boucle": true,
+     "methode": "2 planche",
+     "secondesCode": 0.03,
+     "note": "",
+     "couleurs_communes": 90.5,
+     "pire_image": 89.1,
+     "variation_surface": 5.8
+    },
+    "attaque_planche": {
+     "ligne": 3,
+     "n": 6,
+     "ips": 7,
+     "boucle": true,
+     "methode": "2 planche",
+     "secondesCode": 0.03,
+     "note": "",
+     "couleurs_communes": 90.9,
+     "pire_image": 86.4,
+     "variation_surface": 4.1
+    },
+    "attente_os": {
+     "ligne": 4,
+     "n": 6,
+     "ips": 5,
+     "boucle": true,
+     "methode": "3 os",
+     "secondesCode": 0.0,
+     "note": "",
+     "couleurs_communes": 93.7,
+     "pire_image": 93.4,
+     "variation_surface": 0.9
+    }
+   }
+  },
+  "archere": {
+   "nom": "archere",
+   "celluleL": 82,
+   "celluleH": 93,
+   "hauteurPx": 90,
+   "couleurs": 26,
+   "anims": {
+    "attente_os": {
+     "ligne": 0,
+     "n": 6,
+     "ips": 5,
+     "boucle": true,
+     "methode": "3 os",
+     "secondesCode": 0.0,
+     "note": "",
+     "couleurs_communes": 94.7,
+     "pire_image": 94.5,
+     "variation_surface": 0.7
+    }
+   }
+  },
+  "mage": {
+   "nom": "mage",
+   "celluleL": 56,
+   "celluleH": 93,
+   "hauteurPx": 90,
+   "couleurs": 26,
+   "anims": {
+    "attente_os": {
+     "ligne": 0,
+     "n": 6,
+     "ips": 5,
+     "boucle": true,
+     "methode": "3 os",
+     "secondesCode": 0.0,
+     "note": "",
+     "couleurs_communes": 94.9,
+     "pire_image": 94.6,
+     "variation_surface": 0.6
+    }
+   }
+  },
+  "soigneuse": {
+   "nom": "soigneuse",
+   "celluleL": 60,
+   "celluleH": 89,
+   "hauteurPx": 86,
+   "couleurs": 26,
+   "anims": {
+    "attente_os": {
+     "ligne": 0,
+     "n": 6,
+     "ips": 5,
+     "boucle": true,
+     "methode": "3 os",
+     "secondesCode": 0.0,
+     "note": "",
+     "couleurs_communes": 95.2,
+     "pire_image": 94.8,
+     "variation_surface": 0.6
+    }
+   }
+  },
+  "chevalier": {
+   "nom": "chevalier",
+   "celluleL": 68,
+   "celluleH": 109,
+   "hauteurPx": 106,
+   "couleurs": 28,
+   "anims": {
+    "attente_os": {
+     "ligne": 0,
+     "n": 6,
+     "ips": 5,
+     "boucle": true,
+     "methode": "3 os",
+     "secondesCode": 0.0,
+     "note": "",
+     "couleurs_communes": 95.8,
+     "pire_image": 95.7,
+     "variation_surface": 0.5
+    }
+   }
+  }
+ },
+ "objets": {
+  "reverbere": [
+   118,
+   380
+  ],
+  "arbre": [
+   284,
+   340
+  ],
+  "tonneaux": [
+   300,
+   230
+  ],
+  "tonneau": [
+   156,
+   220
+  ],
+  "vigne": [
+   282,
+   312
+  ],
+  "muret": [
+   276,
+   266
+  ],
+  "caisses": [
+   278,
+   258
+  ],
+  "charrette": [
+   312,
+   244
+  ]
+ },
+ "secondesTotal": 3.2
+}

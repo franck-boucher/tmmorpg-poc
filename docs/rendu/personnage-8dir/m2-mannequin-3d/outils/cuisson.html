@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Cuisson du mannequin 3D</title>
+<style>body{margin:0;background:#555;color:#eee;font:13px sans-serif}canvas{image-rendering:pixelated;background:#0f0}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head><body><div id="info">chargement</div>
+<script type="module">
+// Cuisson : charge un modèle GLB (riggé ou non), le pose dans une direction et à un instant donnés,
+// et le photographie depuis la caméra du jeu (orthographique, en plongée). Piloté par outils/cuire.mjs.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const Q = new URLSearchParams(location.search), num = (k, d) => Q.has(k) ? +Q.get(k) : d;
+const TAILLE = num('taille', 768);            // côté de l'image rendue, en pixels
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(TAILLE, TAILLE); renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.NoToneMapping; document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 50);
+// lumière fixe par rapport à la caméra, comme sur la planche dessinée : clé en haut à gauche, face ; un peu de froid en contre
+const hemi = new THREE.HemisphereLight(0xe6ecf6, 0x6a5c50, num('hemi', 2.1)), cle = new THREE.DirectionalLight(0xfff0dc, num('cle', 2.6)), contre = new THREE.DirectionalLight(0x9fb4d8, num('contre', 0.8));
+scene.add(hemi, cle, cle.target, contre, contre.target);
+const pivot = new THREE.Group(); scene.add(pivot);
+const matN = new THREE.MeshNormalMaterial();
+let racine = null, mixers = {}, clips = {}, meshes = [], hanche = null, horloge = 0, infosModele = {};
+
+function cadre(pitchDeg, demi, cy) {
+  const p = THREE.MathUtils.degToRad(pitchDeg);
+  cam.left = -demi; cam.right = demi; cam.top = demi; cam.bottom = -demi; cam.updateProjectionMatrix();
+  const c = new THREE.Vector3(0, cy, 0);
+  cam.position.set(0, cy + Math.sin(p) * 10, Math.cos(p) * 10); cam.lookAt(c); cam.updateMatrixWorld();
+  // lumière dans le repère de la caméra
+  const R = new THREE.Vector3(), U = new THREE.Vector3(), F = new THREE.Vector3(); cam.matrixWorld.extractBasis(R, U, F);
+  cle.position.copy(c).addScaledVector(R, -0.55).addScaledVector(U, 0.85).addScaledVector(F, 0.8); cle.target.position.copy(c);
+  contre.position.copy(c).addScaledVector(R, 0.9).addScaledVector(U, 0.3).addScaledVector(F, -0.6); contre.target.position.copy(c);
+}
+
+// charge un GLB ; hauteur = hauteur voulue en mètres (du sol au sommet, pose de repos)
+window.charge = async (nom, url, hauteur, yaw0 = 0) => {
+  const g = await new GLTFLoader().loadAsync(url);
+  const o = g.scene; o.updateMatrixWorld(true);
+  const ms = []; o.traverse(m => { if (m.isMesh) { ms.push(m); m.frustumCulled = false;
+    const mm = m.material; if (mm) { mm.metalness = 0; mm.roughness = 1; mm.envMapIntensity = 0; if (mm.map) { mm.map.anisotropy = 8; } mm.needsUpdate = true; } } });
+  const box = new THREE.Box3().setFromObject(o, true), sz = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+  const s = hauteur / sz.y; const wrap = new THREE.Group(); wrap.add(o); o.position.set(-ctr.x, -box.min.y, -ctr.z); wrap.scale.setScalar(s); wrap.rotation.y = THREE.MathUtils.degToRad(yaw0);
+  let h = null; o.traverse(b => { if (b.isBone && !h && /hip|pelvis/i.test(b.name)) h = b; });
+  const repos = {}; o.traverse(b => { if (b.isBone) repos[b.name] = [b.position.clone(), b.quaternion.clone()]; });
+  const mixer = new THREE.AnimationMixer(o);
+  const cl = g.animations.map(a => ({ nom: a.name, duree: a.duration, pistes: a.tracks.length }));
+  const os = []; o.traverse(b => { if (b.isBone) os.push(b.name); });
+  clips[nom] = { wrap, o, mixer, repos, anims: g.animations, hanche: h, action: null, meshes: ms };
+  return { taille: sz.toArray(), echelle: s, clips: cl, os, tris: ms.reduce((n, m) => n + (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3, 0) };
+};
+
+// pose le modèle : clip (index) à l'instant t (0..1 du cycle), ou pose procédurale
+window.pose = (nom, iClip, u, opts = {}) => {
+  for (const k in clips) clips[k].wrap.removeFromParent();
+  const c = clips[nom]; pivot.add(c.wrap); racine = c;
+  if (c.anims.length && iClip >= 0) {
+    const clip = c.anims[iClip];
+    if (c.action && c.action.getClip() !== clip) { c.action.stop(); c.action = null; }
+    if (!c.action) { c.action = c.mixer.clipAction(clip); c.action.play(); }
+    const d0 = opts.debut ?? 0, d1 = opts.fin ?? clip.duration;
+    c.mixer.setTime(d0 + (d1 - d0) * u);
+  }
+  if (opts.repos) for (const n in c.repos) { const b = c.o.getObjectByName(n); b.position.copy(c.repos[n][0]); b.quaternion.copy(c.repos[n][1]); }
+  // os figés : reprennent leur pose de repos (le bras du bouclier ne suit pas l'animation, sinon le bouclier passe devant le visage)
+  if (opts.fige) for (const n of opts.fige) { const b = c.o.getObjectByName(n); if (b) b.quaternion.copy(c.repos[n][1]); }
+  c.wrap.position.set(0, 0, 0); pivot.rotation.y = 0; pivot.updateMatrixWorld(true);
+  const qp = new THREE.Quaternion(), d = new THREE.Quaternion(), m3 = new THREE.Matrix3(), v = new THREE.Vector3();
+  // rotation d'un os autour d'un axe du personnage (x = sa gauche, y = haut, z = devant lui), en degrés
+  if (opts.osMonde) for (const [n, [ax, ay, az, deg]] of Object.entries(opts.osMonde)) { const b = c.o.getObjectByName(n); if (!b) continue;
+    b.parent.getWorldQuaternion(qp); d.setFromAxisAngle(v.set(ax, ay, az).normalize(), deg * Math.PI / 180);
+    b.quaternion.premultiply(qp.clone().invert().multiply(d).multiply(qp)); b.updateMatrixWorld(true); }
+  // déplacement d'un os en mètres dans le repère du personnage
+  if (opts.osPosMonde) for (const [n, [dx, dy, dz]] of Object.entries(opts.osPosMonde)) { const b = c.o.getObjectByName(n); if (!b) continue;
+    m3.setFromMatrix4(b.parent.matrixWorld).invert(); b.position.add(v.set(dx, dy, dz).applyMatrix3(m3)); b.updateMatrixWorld(true); }
+  c.o.updateMatrixWorld(true);
+  // ancre fixe : un point du sol, dans le repère du personnage, qui tombe toujours sur le même pixel de la cellule
+  const an = opts.ancre || [0, 0]; c.wrap.position.set(-an[0], 0, -an[1]);
+  pivot.updateMatrixWorld(true);
+};
+
+// position monde (repère du personnage, mètres) d'os nommés : sert à mesurer la foulée
+window.posOs = noms => { pivot.rotation.y = 0; pivot.updateMatrixWorld(true); const r = {}; for (const n of noms) { const b = racine.o.getObjectByName(n); if (b) r[n] = b.getWorldPosition(new THREE.Vector3()).toArray(); } return r; };
+
+// photographie : yaw = direction du personnage (0 = face caméra), passe = 'couleur' ou 'normale'
+window.photo = (yawDeg, pitchDeg, demi, cy, passe = 'couleur') => {
+  pivot.rotation.y = THREE.MathUtils.degToRad(yawDeg); pivot.updateMatrixWorld(true);
+  cadre(pitchDeg, demi, cy);
+  scene.overrideMaterial = passe === 'normale' ? matN : null;
+  renderer.render(scene, cam);
+  return renderer.domElement.toDataURL('image/png');
+};
+// boîte de la silhouette dans la dernière photo (pixels, origine en haut à gauche)
+window.boite = () => {
+  const gl = renderer.getContext(), px = new Uint8Array(TAILLE * TAILLE * 4); gl.readPixels(0, 0, TAILLE, TAILLE, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  let x0 = TAILLE, x1 = -1, y0 = TAILLE, y1 = -1;
+  for (let y = 0; y < TAILLE; y++) for (let x = 0; x < TAILLE; x++) if (px[(y * TAILLE + x) * 4 + 3] > 127) { if (x < x0) x0 = x; if (x > x1) x1 = x; const yy = TAILLE - 1 - y; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+  return [x0, y0, x1 + 1, y1 + 1];
+};
+// statistiques des sommets en pose de repos (repère du personnage, mètres) : sert à repérer bouclier et épée
+window.sommets = (nom) => { const c = clips[nom]; c.wrap.position.set(0, 0, 0); pivot.rotation.y = 0; pivot.add(c.wrap); pivot.updateMatrixWorld(true); c.meshes.forEach(m => m.isSkinnedMesh && m.skeleton.update()); const out = [];
+  for (const m of c.meshes) { if (!m.isSkinnedMesh) continue; const P = m.geometry.attributes.position, SI = m.geometry.attributes.skinIndex, SW = m.geometry.attributes.skinWeight, v = new THREE.Vector3(), par = {};
+    for (let i = 0; i < P.count; i++) { m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld); let b = 0, w = -1; for (let k = 0; k < 4; k++) if (SW.getComponent(i, k) > w) { w = SW.getComponent(i, k); b = SI.getComponent(i, k); }
+      const n = m.skeleton.bones[b].name, q = par[n] || (par[n] = { n: 0, min: [9, 9, 9], max: [-9, -9, -9] }); q.n++; v.toArray().forEach((x, k) => { q.min[k] = Math.min(q.min[k], x); q.max[k] = Math.max(q.max[k], x); }); }
+    out.push(par); }
+  return out; };
+// rend rigides des accessoires : tous les sommets (pose de repos) dans une boîte sont attachés à un seul os
+window.rigidifie = (nom, regles) => { const c = clips[nom]; c.wrap.position.set(0, 0, 0); pivot.rotation.y = 0; pivot.add(c.wrap); pivot.updateMatrixWorld(true); c.meshes.forEach(m => m.isSkinnedMesh && m.skeleton.update()); const bilan = {};
+  for (const m of c.meshes) { if (!m.isSkinnedMesh) continue; const P = m.geometry.attributes.position, SI = m.geometry.attributes.skinIndex, SW = m.geometry.attributes.skinWeight, v = new THREE.Vector3();
+    for (const r of regles) { const bi = m.skeleton.bones.findIndex(b => b.name === r.os); let n = 0;
+      for (let i = 0; i < P.count; i++) { m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld); if (v.x >= r.min[0] && v.x <= r.max[0] && v.y >= r.min[1] && v.y <= r.max[1] && v.z >= r.min[2] && v.z <= r.max[2]) { SI.setXYZW(i, bi, 0, 0, 0); SW.setXYZW(i, 1, 0, 0, 0); n++; } }
+      bilan[r.os] = (bilan[r.os] || 0) + n; }
+    SI.needsUpdate = true; SW.needsUpdate = true; }
+  return bilan; };
+window.pret = true; document.getElementById('info').textContent = 'prêt';
+</script></body></html>

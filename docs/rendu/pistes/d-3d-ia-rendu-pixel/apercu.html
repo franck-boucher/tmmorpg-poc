@@ -1,0 +1,30 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Aperçu des modèles</title>
+<style>html,body{margin:0;background:#3a3f4a;overflow:hidden}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head><body><script type="module">
+// Outil de contrôle : un modèle vu sous 8 angles (4 de face à 25° de plongée, 4 à 45°), découpé si demandé.
+import * as THREE from 'three';
+import { chargerGLB, decouperEnX, normaliser } from './js/modeles.js';
+const Q = new URLSearchParams(location.search), nom = Q.get('m') || 'maison-a', part = Q.has('p') ? +Q.get('p') : -1;
+const W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); document.body.append(r.domElement);
+const scene = new THREE.Scene(); scene.add(new THREE.HemisphereLight(0xffffff, 0x666666, 2.2));
+const dl = new THREE.DirectionalLight(0xffffff, 1.5); dl.position.set(-2, 3, 2); scene.add(dl);
+const mesh = await chargerGLB(`assets/glb/${nom}.glb`);
+let geo = mesh.geometry;
+const parts = decouperEnX(geo); document.title = `parts=${parts.length} ` + parts.map(g => g.index.count / 3).join(',');
+if (part >= 0) geo = parts[part];
+normaliser(geo, { hauteur: 1 });
+const mat = new THREE.MeshStandardMaterial({ map: mesh.material.map, roughness: 1, metalness: 0 });
+scene.add(new THREE.Mesh(geo, mat));
+const bb = geo.boundingBox, R = Math.max(bb.max.x - bb.min.x, 1, bb.max.z - bb.min.z) * 0.62;
+const cam = new THREE.OrthographicCamera(-R * (W / 4) / (H / 2), R * (W / 4) / (H / 2), R, -R, 0.1, 50);
+r.setScissorTest(true);
+function dessin() { for (let i = 0; i < 8; i++) {
+  const a = (i % 4) * Math.PI / 2 + (i >= 4 ? Math.PI / 4 : 0), el = i >= 4 ? 0.8 : 0.35;
+  cam.position.set(Math.sin(a) * Math.cos(el) * 8, 0.5 + Math.sin(el) * 8, Math.cos(a) * Math.cos(el) * 8); cam.lookAt(0, 0.5, 0);
+  const x = (i % 4) * W / 4, y = i >= 4 ? 0 : H / 2;
+  r.setViewport(x, y, W / 4, H / 2); r.setScissor(x, y, W / 4, H / 2); r.render(scene, cam);
+} requestAnimationFrame(dessin); }
+dessin(); console.log('pret', document.title);
+</script></body></html>

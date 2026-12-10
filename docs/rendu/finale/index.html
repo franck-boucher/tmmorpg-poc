@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finale · kit 3D + matières IA + sprites IA animés</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #14161b; }
+  #view canvas { display: block; }
+  #hud { position: fixed; inset: 0; pointer-events: none; font: 500 13px/1.25 Georgia, "Iowan Old Style", "Times New Roman", serif; color: #e9dfc8; }
+  .panel { position: absolute; background: linear-gradient(rgba(24, 24, 30, .86), rgba(16, 16, 20, .9)); border: 1px solid #8f7a48; box-shadow: 0 0 0 1px #0c0c10, 0 6px 18px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(240, 216, 150, .07); }
+  #turn { left: 18px; top: 16px; padding: 7px 14px 8px; display: flex; align-items: center; gap: 14px; }
+  #turn .t { font-variant: small-caps; letter-spacing: .12em; font-size: 14px; color: #d9c48a; white-space: nowrap; }
+  #turn .s { font-size: 11px; color: #a9a08c; letter-spacing: .04em; font-style: italic; }
+  #order { display: flex; gap: 5px; }
+  .pt { width: 30px; height: 30px; overflow: hidden; border: 1px solid #4c4a52; background: #23232b; }
+  .pt canvas { image-rendering: pixelated; display: block; }
+  .pt.foe { border-color: #6a3a34; background: #2b2022; }
+  .pt.on { border-color: #e8c66a; box-shadow: 0 0 8px rgba(232, 198, 106, .55); transform: scale(1.14); }
+  #spells { left: 50%; transform: translateX(-50%); bottom: 18px; padding: 7px 9px; display: flex; gap: 6px; align-items: center; }
+  .sp { width: 40px; height: 40px; border: 1px solid #4c4a52; background: radial-gradient(#34343e, #1e1e25); display: grid; place-items: center; position: relative; }
+  .sp svg { width: 24px; height: 24px; stroke: #d8cba8; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .sp.sel { border-color: #e8c66a; box-shadow: 0 0 9px rgba(232, 198, 106, .5); } .sp.sel svg { stroke: #f4dc92; }
+  .sp.off { opacity: .38; }
+  .sp small { position: absolute; right: 3px; bottom: 1px; font: 600 9px ui-monospace, Menlo, monospace; color: #9ad0dc; }
+  #pa { display: flex; gap: 4px; margin-left: 8px; padding-left: 10px; border-left: 1px solid #4c4a52; }
+  #pa i { width: 9px; height: 9px; transform: rotate(45deg); background: #9ad0dc; box-shadow: 0 0 5px rgba(154, 208, 220, .7); } #pa i.u { background: #2c3238; box-shadow: none; }
+  #fps { position: absolute; right: 14px; top: 12px; font: 10px ui-monospace, Menlo, monospace; color: rgba(233, 223, 200, .55); }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="hud">
+  <div id="turn" class="panel"><div><div class="t">Tour 3 · Le Gardien</div><div class="s">ville basse, place des Tonneliers</div></div><div id="order"></div></div>
+  <div id="spells" class="panel">
+    <div class="sp sel"><svg viewBox="0 0 24 24"><path d="M5 19 17 7M14 4l6 6M4 20l3-1-2-2z"/></svg><small>2</small></div>
+    <div class="sp"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/></svg><small>1</small></div>
+    <div class="sp"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 7l5 5-5 5M20 5v14"/></svg><small>2</small></div>
+    <div class="sp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></svg><small>3</small></div>
+    <div class="sp off"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z"/></svg><small>4</small></div>
+    <div class="sp"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 1 2 5M5 18v-5h5"/></svg><small>0</small></div>
+    <div id="pa"><i></i><i></i><i></i><i></i><i class="u"></i><i class="u"></i></div>
+  </div>
+  <div id="fps"></div>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

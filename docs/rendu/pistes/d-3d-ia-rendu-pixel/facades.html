@@ -1,0 +1,29 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Façades</title>
+<style>html,body{margin:0;background:#3a3f4a;overflow:hidden}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head><body><script type="module">
+// Outil de contrôle : les 4 façades d'une maison, vues de face, avec un quadrillage tous les 0,1 (hauteur du modèle = 1).
+// Sert à relever où poser les vitres éclairées (le modèle 3D généré a perdu la lueur des fenêtres).
+import * as THREE from 'three';
+import { chargerGLB, normaliser, masqueEmissif } from './js/modeles.js';
+const Q = new URLSearchParams(location.search), nom = Q.get('m') || 'maison-a';
+const W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); document.body.append(r.domElement);
+const scene = new THREE.Scene(); scene.add(new THREE.AmbientLight(0xffffff, 3.2));
+const mesh = await chargerGLB(`assets/glb/${nom}.glb`); const geo = normaliser(mesh.geometry, { hauteur: 1 });
+
+const lignes = []; for (let i = -6; i <= 6; i++) { const v = i * 0.1; lignes.push(v, 0, 0, v, 1.2, 0); } for (let j = 0; j <= 12; j++) lignes.push(-0.6, j * 0.1, 0, 0.6, j * 0.1, 0);
+const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lignes, 3));
+const grille = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x00ffff, depthTest: false, transparent: true, opacity: 0.55 })); grille.renderOrder = 9; scene.add(grille);
+const axe = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 1.2, 0, -0.6, 0.5, 0, 0.6, 0.5, 0], 3)), new THREE.LineBasicMaterial({ color: 0xff00ff, depthTest: false })); axe.renderOrder = 10; scene.add(axe);
+const mat = new THREE.MeshStandardMaterial({ map: mesh.material.map, roughness: 1, metalness: 0 });
+if (Q.get('e')) { mat.emissiveMap = masqueEmissif(mesh.material.map); mat.emissive = new THREE.Color(0, 4, 4); grille.visible = false; }
+scene.add(new THREE.Mesh(geo, mat));
+const bb = geo.boundingBox; console.log('bbox', JSON.stringify(bb.min.toArray().map(v => +v.toFixed(3))), JSON.stringify(bb.max.toArray().map(v => +v.toFixed(3))));
+const R = 0.62, cam = new THREE.OrthographicCamera(-R * (W / 2) / (H / 2), R * (W / 2) / (H / 2), R, -R, 0.1, 50);
+r.setScissorTest(true);
+function dessin() { for (let i = 0; i < 4; i++) {
+  const a = i * Math.PI / 2; cam.position.set(Math.sin(a) * 8, 0.52, Math.cos(a) * 8); cam.lookAt(0, 0.52, 0); grille.rotation.y = axe.rotation.y = a;
+  const x = (i % 2) * W / 2, y = i < 2 ? H / 2 : 0; r.setViewport(x, y, W / 2, H / 2); r.setScissor(x, y, W / 2, H / 2); r.render(scene, cam);
+} requestAnimationFrame(dessin); } dessin();
+</script></body></html>

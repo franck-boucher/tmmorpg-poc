@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "poc-balade",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8820", "--directory", "docs/rendu/poc-balade"],
+      "port": 8820
+    }
+  ]
+}

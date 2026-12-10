@@ -1,0 +1,45 @@
+stats {"appels":119,"triangles":1073848,"texMs":41,"geoMs":233,"trisConstruits":536708,"gpu":"ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)","taille":[1600,900]}
+etat (0.00, 13.60, y -0.40) attente SE {"ips":53.8327819211574,"moy":18.57604166666667,"pire":200.00000000000006,"cpu":3.1770833283662796,"appels":72,"triangles":537442,"taille":[1600,900]}
+azerty z KeyW [1.09,-1.56,"N","marche"]
+azerty q KeyA [-1.56,-1.09,"O","marche"]
+azerty s KeyS [-0.86,1.6,"S","marche"]
+azerty d KeyD [1.56,1.09,"E","marche"]
+flèche ArrowUp 0.87 -1.24 N
+flèche ArrowLeft -1.25 -0.87 O
+flèche ArrowDown -0.87 1.25 S
+flèche ArrowRight 1.25 0.87 E
+W+S ensemble 0.00 0.00 attente
+W+A+D 0.67 -0.96 marche N
+après blur, bouge encore ? 0.000
+course longue W (0.00, -31.96, y 4.00) attente N dans: null dist cam 16.00
+course longue D (13.95, -31.96, y 4.00) attente E dans: null dist cam 16.00
+course longue S (13.92, -14.03, y 4.00) attente S dans: null dist cam 16.00
+course longue A (12.78, -14.03, y 4.00) attente O dans: null dist cam 16.00
+course longue W+D (27.82, -21.82, y 4.00) attente NE dans: null dist cam 16.00
+course longue S+A (14.03, -13.18, y 4.00) attente SO dans: null dist cam 16.00
+course longue W+A (-14.00, -31.99, y 4.00) marche NO dans: null dist cam 16.00
+course longue S+D (6.52, -14.03, y 4.00) attente SE dans: null dist cam 16.00
+traverse ? mur maison H1 (porte): (-11.40, -4.00, y 0.00) attente S -> (-11.40, -5.92, y 0.00) attente N puis repos attente | dans: null
+traverse ? porte H2: (9.65, -4.00, y 0.00) attente S -> (10.06, -5.92, y 0.00) attente N puis repos attente | dans: null
+traverse ? tonneau place: (6.50, -4.50, y 0.00) attente S -> (6.50, -6.48, y 0.00) attente N puis repos attente | dans: null
+traverse ? réverbère: (-9.40, -2.00, y 0.00) attente S -> (-9.40, -4.14, y 0.00) attente N puis repos attente | dans: null
+traverse ? puits: (6.20, 8.00, y 0.00) attente S -> (6.20, 5.90, y 0.00) attente N puis repos attente | dans: null
+traverse ? étal: (-5.00, -9.00, y 0.00) attente S -> (-5.00, -11.60, y 0.00) attente N puis repos attente | dans: null
+traverse ? charrette: (-6.80, 9.00, y 0.00) attente S -> (-6.42, 7.21, y 0.00) attente N puis repos attente | dans: null
+traverse ? arbre place: (-10.90, 5.00, y 0.00) attente S -> (-10.90, 2.76, y 0.00) attente N puis repos attente | dans: null
+traverse ? pressoir: (0.00, -16.00, y 4.00) attente S -> (0.00, -31.95, y 4.00) attente N puis repos attente | dans: null
+traverse ? balustrade esplanade sud: (-8.00, -17.00, y 4.00) attente N -> (-8.07, -15.83, y 4.00) attente N puis repos attente | dans: null
+traverse ? balustrade nord: (8.00, -29.00, y 4.00) attente S -> (8.00, -31.99, y 4.00) attente N puis repos attente | dans: null
+traverse ? bout rue Ouest: (-24.00, 1.50, y 0.00) attente O -> (-27.70, 1.50, y 0.00) attente N puis repos attente | dans: null
+traverse ? bout rue Est: (24.00, 0.00, y 0.00) attente E -> (27.62, -0.00, y 0.00) attente N puis repos attente | dans: null
+traverse ? bas de la vigne: (0.00, 20.00, y -0.40) attente N -> (-0.00, 23.70, y -0.40) attente N puis repos attente | dans: null
+traverse ? rang de vigne: (-6.00, 11.20, y -0.40) attente N -> (-6.00, 11.57, y -0.40) attente N puis repos attente | dans: null
+traverse ? muret place->vigne: (6.00, 8.50, y 0.00) attente N -> (6.00, 11.77, y -0.40) attente N puis repos attente | dans: null
+traverse ? vigne->place par le muret: (-6.00, 11.00, y -0.40) attente S -> (-6.42, 7.21, y -0.00) attente N puis repos attente | dans: null
+traverse ? bord escalier (côté): (-4.00, -10.00, y 0.00) attente E -> (-3.20, -10.00, y 0.00) attente N puis repos attente | dans: null
+traverse ? saut esplanade->cour: (-12.00, -25.00, y 4.00) attente O -> (-13.99, -25.00, y 4.00) attente N puis repos attente | dans: null
+traverse ? terrasse Est bord sud: (18.00, -15.00, y 4.00) attente N -> (18.08, -13.18, y 4.00) attente N puis repos attente | dans: null
+traverse ? plate-bande buissons: (-9.00, 2.00, y 0.00) attente O -> (-10.14, 2.00, y 0.00) attente N puis repos attente | dans: null
+traverse ? coin maison/étal: (0.00, 13.60, y -0.40) attente SO -> (-9.13, 12.47, y -0.40) attente N puis repos attente | dans: null
+traverse ? recoin cour: (-16.00, -15.00, y 2.00) attente E -> (-14.31, -15.00, y 2.00) attente N puis repos attente | dans: null
+console propre

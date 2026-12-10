@@ -1,0 +1,8 @@
+[metal] haut: 1141 img, moy 16.67 ms (60.0 i/s), médiane 16.70, p95 16.80, p99 16.80, pire 16.80, tenues à 60: 100.0 %, coût réel 4.50 ms, 69 appels, 537k tri, 1600x900, ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)
+[metal] moyen: 1141 img, moy 16.67 ms (60.0 i/s), médiane 16.70, p95 16.70, p99 16.80, pire 16.80, tenues à 60: 100.0 %, coût réel 5.20 ms, 69 appels, 537k tri, 1600x900, ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)
+[metal] bas: 1141 img, moy 16.67 ms (60.0 i/s), médiane 16.70, p95 16.70, p99 16.80, pire 16.80, tenues à 60: 100.0 %, coût réel 3.20 ms, 68 appels, 537k tri, 1200x675, ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)
+console propre
+[defaut] haut: 1141 img, moy 16.67 ms (60.0 i/s), médiane 16.70, p95 16.70, p99 16.80, pire 16.80, tenues à 60: 100.0 %, coût réel 5.80 ms, 69 appels, 537k tri, 1600x900, ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)
+console propre
+[metal] haut@2: 1141 img, moy 16.67 ms (60.0 i/s), médiane 16.70, p95 16.70, p99 16.80, pire 16.80, tenues à 60: 100.0 %, coût réel 12.30 ms, 69 appels, 537k tri, 3200x1800, ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)
+console propre

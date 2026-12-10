@@ -1,0 +1,260 @@
+{
+ "persos": {
+  "gardien": {
+   "nom": "gardien",
+   "celluleL": 80,
+   "celluleH": 67,
+   "hauteurPx": 63,
+   "couleurs": 30,
+   "anims": {
+    "attente": {
+     "ligne": 0,
+     "n": 4,
+     "ips": 5,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.03,
+     "note": "",
+     "couleurs_communes": 90.3,
+     "pire_image": 89.4,
+     "variation_surface": 1.0
+    },
+    "marche": {
+     "ligne": 1,
+     "n": 6,
+     "ips": 8,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.05,
+     "note": "",
+     "couleurs_communes": 86.9,
+     "pire_image": 84.4,
+     "variation_surface": 9.1
+    },
+    "attaque": {
+     "ligne": 2,
+     "n": 6,
+     "ips": 7,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.03,
+     "note": "",
+     "couleurs_communes": 87.8,
+     "pire_image": 86.7,
+     "variation_surface": 3.5
+    }
+   }
+  },
+  "oublie": {
+   "nom": "oublie",
+   "celluleL": 86,
+   "celluleH": 59,
+   "hauteurPx": 53,
+   "couleurs": 16,
+   "anims": {
+    "attente": {
+     "ligne": 0,
+     "n": 4,
+     "ips": 5,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.02,
+     "note": "",
+     "couleurs_communes": 93.3,
+     "pire_image": 92.1,
+     "variation_surface": 2.6
+    },
+    "marche": {
+     "ligne": 1,
+     "n": 4,
+     "ips": 6,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.02,
+     "note": "",
+     "couleurs_communes": 92.7,
+     "pire_image": 90.8,
+     "variation_surface": 6.5
+    },
+    "attaque": {
+     "ligne": 2,
+     "n": 6,
+     "ips": 7,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.02,
+     "note": "",
+     "couleurs_communes": 91.7,
+     "pire_image": 89.7,
+     "variation_surface": 4.4
+    }
+   }
+  },
+  "archere": {
+   "nom": "archere",
+   "celluleL": 68,
+   "celluleH": 64,
+   "hauteurPx": 59,
+   "couleurs": 26,
+   "anims": {
+    "attente": {
+     "ligne": 0,
+     "n": 4,
+     "ips": 5,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.03,
+     "note": "",
+     "couleurs_communes": 89.2,
+     "pire_image": 87.7,
+     "variation_surface": 1.6
+    },
+    "tir": {
+     "ligne": 1,
+     "n": 6,
+     "ips": 6,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.03,
+     "note": "",
+     "couleurs_communes": 85.9,
+     "pire_image": 84.7,
+     "variation_surface": 1.8
+    }
+   }
+  },
+  "mage": {
+   "nom": "mage",
+   "celluleL": 68,
+   "celluleH": 69,
+   "hauteurPx": 63,
+   "couleurs": 26,
+   "anims": {
+    "attente": {
+     "ligne": 0,
+     "n": 4,
+     "ips": 5,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.03,
+     "note": "",
+     "couleurs_communes": 87.2,
+     "pire_image": 86.5,
+     "variation_surface": 1.7
+    },
+    "sort": {
+     "ligne": 1,
+     "n": 6,
+     "ips": 6,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.03,
+     "note": "",
+     "couleurs_communes": 82.1,
+     "pire_image": 76.8,
+     "variation_surface": 4.1
+    }
+   }
+  },
+  "soigneuse": {
+   "nom": "soigneuse",
+   "celluleL": 44,
+   "celluleH": 56,
+   "hauteurPx": 53,
+   "couleurs": 26,
+   "anims": {
+    "attente": {
+     "ligne": 0,
+     "n": 4,
+     "ips": 5,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.02,
+     "note": "",
+     "couleurs_communes": 91.7,
+     "pire_image": 89.2,
+     "variation_surface": 0.8
+    },
+    "soin": {
+     "ligne": 1,
+     "n": 6,
+     "ips": 6,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.02,
+     "note": "",
+     "couleurs_communes": 88.6,
+     "pire_image": 86.6,
+     "variation_surface": 1.1
+    }
+   }
+  },
+  "chevalier": {
+   "nom": "chevalier",
+   "celluleL": 68,
+   "celluleH": 72,
+   "hauteurPx": 65,
+   "couleurs": 28,
+   "anims": {
+    "attente": {
+     "ligne": 0,
+     "n": 4,
+     "ips": 5,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.02,
+     "note": "",
+     "couleurs_communes": 81.8,
+     "pire_image": 80.4,
+     "variation_surface": 0.8
+    },
+    "attaque": {
+     "ligne": 1,
+     "n": 6,
+     "ips": 6,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.03,
+     "note": "",
+     "couleurs_communes": 80.9,
+     "pire_image": 80.0,
+     "variation_surface": 4.4
+    }
+   }
+  },
+  "oubliee": {
+   "nom": "oubliee",
+   "celluleL": 88,
+   "celluleH": 69,
+   "hauteurPx": 51,
+   "couleurs": 16,
+   "anims": {
+    "attente": {
+     "ligne": 0,
+     "n": 4,
+     "ips": 5,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.02,
+     "note": "",
+     "couleurs_communes": 91.6,
+     "pire_image": 89.5,
+     "variation_surface": 5.5
+    },
+    "attaque": {
+     "ligne": 1,
+     "n": 6,
+     "ips": 6,
+     "boucle": true,
+     "methode": "planche",
+     "secondesCode": 0.02,
+     "note": "",
+     "couleurs_communes": 90.3,
+     "pire_image": 88.1,
+     "variation_surface": 3.0
+    }
+   }
+  }
+ },
+ "secondesTotal": 2.7
+}

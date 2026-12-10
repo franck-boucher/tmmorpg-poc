@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POC balade · un personnage dans le quartier</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #14161b; }
+  #view canvas { display: block; }
+  .hud { position: fixed; pointer-events: none; color: #e9dfc8; text-shadow: 0 1px 2px rgba(0, 0, 0, .8); }
+  #stats { left: 12px; top: 10px; font: 11px/1.45 ui-monospace, Menlo, monospace; white-space: pre; color: rgba(240, 232, 212, .86); background: rgba(14, 14, 18, .42); padding: 5px 9px; border-radius: 3px; }
+  #aide { left: 12px; bottom: 12px; font: 12px/1.5 Georgia, "Iowan Old Style", serif; background: rgba(16, 16, 20, .5); border: 1px solid rgba(143, 122, 72, .55); padding: 6px 11px; border-radius: 2px; }
+  #aide b { font-weight: 600; color: #f0d896; }
+  #message { left: 50%; top: 18px; transform: translateX(-50%); font: 13px Georgia, serif; background: rgba(16, 16, 20, .8); border: 1px solid #8f7a48; padding: 6px 14px; opacity: 0; transition: opacity .25s; }
+  #bilan { left: 50%; top: 50%; transform: translate(-50%, -50%); font: 13px/1.6 ui-monospace, Menlo, monospace; white-space: pre; background: rgba(12, 12, 16, .9); border: 1px solid #8f7a48; padding: 16px 22px; display: none; pointer-events: auto; user-select: text; }
+  #charge { left: 50%; top: 50%; transform: translate(-50%, -50%); font: italic 15px Georgia, serif; color: #a9a08c; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "lil-gui": "./vendor/lil-gui.esm.js" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="stats" class="hud"></div>
+<div id="aide" class="hud"><b>Z Q S D</b> / <b>W A S D</b> ou <b>flèches</b> : marcher · <b>Maj</b> : courir · <b>souris</b> : cliquer-glisser pour tourner · <b>molette</b> : zoom · <b>T</b> : tourner le personnage sur place · <b>M</b> : changer de méthode de sprite · <b>R</b> : revenir au départ · <b>H</b> : masquer l'aide · <b>P</b> : masquer le panneau</div>
+<div id="message" class="hud"></div>
+<div id="bilan" class="hud"></div>
+<div id="charge" class="hud">Construction du quartier…</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

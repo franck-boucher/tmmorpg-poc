@@ -1,0 +1,9 @@
+scintillement place (haut, 1600x900) : 0.273 % des pixels clignotent (>20), dont 0.151 % fort (>50)
+scintillement place (bas, 1200x675) : 0.398 % des pixels clignotent (>20), dont 0.237 % fort (>50)
+scintillement vigne (haut, 1600x900) : 0.337 % des pixels clignotent (>20), dont 0.149 % fort (>50)
+scintillement vigne (bas, 1200x675) : 1.263 % des pixels clignotent (>20), dont 0.810 % fort (>50)
+scintillement face-soleil (haut, 1600x900) : 0.697 % des pixels clignotent (>20), dont 0.365 % fort (>50)
+scintillement face-soleil (bas, 1200x675) : 2.549 % des pixels clignotent (>20), dont 2.196 % fort (>50)
+scintillement esplanade (haut, 1600x900) : 0.426 % des pixels clignotent (>20), dont 0.152 % fort (>50)
+scintillement esplanade (bas, 1200x675) : 1.074 % des pixels clignotent (>20), dont 0.784 % fort (>50)
+console propre

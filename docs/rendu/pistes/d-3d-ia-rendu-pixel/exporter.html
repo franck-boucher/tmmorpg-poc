@@ -1,0 +1,17 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Export d'un personnage</title>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head><body><script type="module">
+// Outil : isole un personnage d'une planche de trois et l'exporte en GLB (entrée du rig automatique).
+// usage : exporter.html?m=persos-2&p=1&vers=http://127.0.0.1:8805/oublie.glb
+import * as THREE from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { chargerGLB, decouperObjets, normaliser } from './js/modeles.js';
+const Q = new URLSearchParams(location.search);
+const mesh = await chargerGLB(`assets/glb/${Q.get('m') || 'persos-2'}.glb`);
+const geo = normaliser(decouperObjets(mesh.geometry, 3)[+(Q.get('p') || 1)], { hauteur: 1.7 });
+// texture réduite à 1024 pour alléger l'envoi
+const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'); x.translate(0, 1024); x.scale(1, -1); x.drawImage(mesh.material.map.image, 0, 0, 1024, 1024);
+const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+const sc = new THREE.Scene(); sc.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: 1, metalness: 0 })));
+new GLTFExporter().parse(sc, async glb => { await fetch(Q.get('vers'), { method: 'POST', mode: 'no-cors', body: new Blob([glb]) }); console.log('exporte', glb.byteLength, geo.index.count / 3); document.title = 'ok'; }, e => console.log('erreur export', e), { binary: true });
+</script></body></html>
